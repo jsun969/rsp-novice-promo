@@ -1,7 +1,7 @@
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .actions { display: flex; gap: 10px; }
 
-/* Half a screen, beside a video call. */
-@media (max-width: 960px) {
+/* Not enough room for every label. */
+@media (max-width: 1240px) {
   .actions span { display: none; }
 }

@@ -3,7 +3,7 @@ import { createStore, produce, unwrap } from "solid-js/store";
 import type { ChecklistSection } from "../data/types";
 import { averageDifficulty, extraSlot, newSlots, swapQuestion } from "../lib/picker";
 import { buildReport, downloadJson, reportFilename } from "../lib/report";
-import { suggestMark } from "../lib/suggestMark";
+import { suggestMark, suggestOverall } from "../lib/suggestMark";
 import { freshState, loadState, saveState } from "./storage";
 import type { Answer, Part, Tab, Verdict } from "./types";
 import { dismissUndo, offerUndo } from "./undo";
@@ -22,6 +22,7 @@ export const verdictOf = (questionId: string, part: Part) => {
   return part === "main" ? answer?.main : answer?.[part[0]]?.[part[1]];
 };
 export const suggestedMarkOf = (questionId: string) => suggestMark(state.answers[questionId]);
+export const overallMark = () => suggestOverall(state.slots.map((slot) => state.answers[slot.id]));
 export const noteOf = (questionId: string) => state.answers[questionId]?.note ?? "";
 
 export const setDifficulty = () => averageDifficulty(state.slots);

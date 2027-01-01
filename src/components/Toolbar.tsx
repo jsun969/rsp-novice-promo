@@ -5,6 +5,7 @@ import { Show } from "solid-js";
 import { setHush, state } from "../state/interview";
 import { Button } from "./Button";
 import { Clock } from "./Clock";
+import { OverallMark } from "./OverallMark";
 import { SetDifficulty } from "./SetDifficulty";
 import styles from "./Toolbar.module.css";
 
@@ -14,6 +15,7 @@ export function Toolbar(props: { onRegenerate: () => void }) {
     <div class={styles.toolbar}>
       <Clock />
       <SetDifficulty />
+      <OverallMark />
       <div class={styles.actions}>
         <Button onClick={() => setHush(!state.hush)} aria-label={hushLabel()} title={hushLabel()}>
           <Show when={state.hush} fallback={<EyeOff />}>

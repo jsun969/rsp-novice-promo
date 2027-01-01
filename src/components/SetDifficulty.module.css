@@ -1,9 +1,0 @@
-.difficulty { display: flex; align-items: center; gap: 10px; white-space: nowrap; --tone: var(--ink); }
-.difficulty[data-balance=harder] { --tone: var(--missed); }
-.difficulty[data-balance=easier] { --tone: var(--got); }
-.difficulty > span { font-size: 26px; color: var(--tone); transition: color .2s; }
-.score { font-size: 15px; line-height: 1; color: var(--mute); font-variation-settings: var(--mono); }
-.score b { display: inline-block; font-size: 24px; font-weight: 750; color: var(--tone); transition: color .2s; }
-.difficulty h2, .verdict { font-size: 14px; line-height: 18px; }
-.difficulty h2 { font-weight: 650; }
-.verdict { color: var(--tone); transition: color .2s; }

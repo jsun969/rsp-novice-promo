@@ -2,7 +2,7 @@ import { CHECKLIST } from "../data/checklist";
 import { POOL_NAMES } from "../data/pools";
 import { getQuestion } from "../data/questions";
 import { averageDifficulty } from "./picker";
-import { suggestMark } from "./suggestMark";
+import { suggestMark, suggestOverall } from "./suggestMark";
 import type { InterviewState } from "../state/types";
 
 export function buildReport(state: InterviewState, elapsedMs: number, averageMark: number | null) {
@@ -16,6 +16,7 @@ export function buildReport(state: InterviewState, elapsedMs: number, averageMar
     interview: {
       minutes: Math.round(elapsedMs / 6000) / 10,
       averageMark,
+      overallPercent: suggestOverall(state.slots.map((slot) => state.answers[slot.id])).percent,
       averageDifficulty: Math.round(averageDifficulty(state.slots) * 100) / 100,
       questions: state.slots.map((slot) => {
         const question = getQuestion(slot.id);

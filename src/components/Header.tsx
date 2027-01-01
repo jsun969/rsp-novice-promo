@@ -19,7 +19,7 @@ export function Header() {
   const checked = () => items.filter((item) => state.checks[item.id]).length;
   const average = () => {
     const mark = averageMark();
-    return mark === null ? "" : `avg ${mark}`;
+    return mark === null ? "" : `your avg ${mark}`;
   };
 
   const startOver = () => {
