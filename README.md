@@ -54,4 +54,6 @@ Built with [SolidJS](https://www.solidjs.com), TypeScript and [Vite](https://vit
 
 ## Deploy
 
-Build with `pnpm build` and host `dist/` at the root of a domain or subdomain. Set `VITE_SITE_URL` to the site's full address, without a trailing slash, so link previews can load their image.
+The site runs on Cloudflare Workers as static files, set up in `wrangler.jsonc`. Connect the repository in the Cloudflare dashboard with the build command `pnpm build` and the deploy command `npx wrangler deploy`, and every push to `main` goes live.
+
+To use another domain, change `routes` in `wrangler.jsonc` and `VITE_SITE_URL` in `.env`. Link previews need the full address, without a trailing slash.

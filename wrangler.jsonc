@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rsp-novice-promo",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "rsp-novice-promo.jsun.lol", "custom_domain": true }]
+}

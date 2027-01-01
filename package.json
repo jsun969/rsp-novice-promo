@@ -17,6 +17,13 @@
   "devDependencies": {
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
-    "vite-plugin-solid": "^2.11.17"
+    "vite-plugin-solid": "^2.11.17",
+    "wrangler": "4.177.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
   }
 }
