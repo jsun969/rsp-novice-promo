@@ -3,7 +3,7 @@ import type { Answer, Verdict } from "../state/types";
 /** The main question counts as much as this many follow-ups or big Os. */
 const MAIN_WEIGHT = 3;
 
-const CREDIT: Record<Verdict, number> = { got: 1, hint: 0.5, partly: 0.5, missed: 0 };
+const CREDIT: Record<Verdict, number> = { got: 1, hint: 0.5, partly: 0.5, "partly-hint": 0.25, missed: 0 };
 
 /** Share of credit earned on the judged parts, from 0 to 1, or null before any are judged. */
 function share(answer: Answer | undefined): number | null {

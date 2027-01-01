@@ -1,8 +1,8 @@
 import type { PoolId } from "../data/types";
 
 export type Tab = "checklist" | "interview";
-/** "hint" means they got it with help, "partly" that they missed some of it. */
-export type Verdict = "got" | "hint" | "partly" | "missed";
+/** "hint" means they got it with help, "partly" that they missed some of it, "partly-hint" both. */
+export type Verdict = "got" | "hint" | "partly" | "partly-hint" | "missed";
 /** The main question, or a follow-up or big O by position. */
 export type Part = "main" | ["why" | "cost", number];
 

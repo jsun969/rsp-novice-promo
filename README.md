@@ -11,10 +11,11 @@ A tool for RSP mentors running Novice promotion interviews: a checklist, a rando
 1. Enter the student's name and go through the checklist.
 2. Open the Interview tab. Don't like a question? Change it, or get a whole new set. New sets are always equally hard.
 3. Read out the yellow text, and choose how they did on each part:
-   - **Got it:** no help needed
-   - **Hint:** got it after a hint
-   - **Partly:** got some of it
-   - **Missed:** didn't get it
+   - **Tick:** got it
+   - **Light bulb:** got it with a hint
+   - **Half circle:** got some of it
+   - **Half bulb:** got some of it, with a hint
+   - **Cross:** missed it
 4. Give each question your own mark out of 10. The yellow dot on the slider is only a suggestion.
 5. Export the JSON, then reset for the next student.
 
