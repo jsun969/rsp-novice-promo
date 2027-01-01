@@ -1,7 +1,10 @@
 import type { PoolId } from "../data/types";
 
 export type Tab = "checklist" | "interview";
-export type Verdict = "got" | "missed";
+/** "hint" means they got it with help, "partly" that they missed some of it. */
+export type Verdict = "got" | "hint" | "partly" | "missed";
+/** The main question, or a follow-up or big O by position. */
+export type Part = "main" | ["why" | "cost", number];
 
 export interface Slot {
   pool: PoolId;
@@ -16,8 +19,12 @@ export interface Slot {
 export interface Answer {
   /** 1 to 10, or 0 when not marked. */
   mark: number;
+  /** Verdict for the main question. */
+  main?: Verdict;
   /** Verdict for each follow-up, by position. */
   why: Record<number, Verdict>;
+  /** Verdict for each big O, by position. */
+  cost?: Record<number, Verdict>;
   note: string;
 }
 

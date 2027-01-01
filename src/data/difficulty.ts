@@ -1,7 +1,6 @@
-import type { Difficulty } from "./types";
-
-export const DIFFICULTY_POINTS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
-export const MAX_DIFFICULTY = DIFFICULTY_POINTS.hard;
+/** 1 is the easiest, 5 the hardest. */
+export type Difficulty = 1 | 2 | 3 | 4 | 5;
+export const MAX_DIFFICULTY = 5;
 
 /** Every generated set averages exactly this, so students get equally hard interviews. */
-export const SET_DIFFICULTY = 2;
+export const SET_DIFFICULTY = 3;

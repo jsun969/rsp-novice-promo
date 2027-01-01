@@ -1,3 +1,2 @@
-.clock { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.clock { display: flex; align-items: center; gap: 14px; }
 .clock time { min-width: 5ch; font-size: 30px; font-weight: 700; line-height: 1; font-variation-settings: var(--mono); }
-.clock p { flex: 1 1 200px; color: var(--mute); }

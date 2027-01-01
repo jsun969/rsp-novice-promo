@@ -2,7 +2,7 @@ import type { Question } from "../types";
 
 export const vector: Question[] = [
   {
-    id: "vector-grow", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: "easy",
+    id: "vector-grow", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: 1,
     ask: "What happens inside a vector when you push to it and it is already full?",
     listen: [
       "Allocates a bigger block, usually double, and moves everything across.",
@@ -13,12 +13,12 @@ export const vector: Question[] = [
     why: [
       ["Why double it? Why not add 10 slots each time?", "Adding 10 means a resize every 10 pushes, so total copying is O(n²). Doubling keeps total copying O(n)."],
       ["Why can it not just extend the block it already has?", "The memory right after it may belong to something else, and the array has to stay contiguous."],
-      ["Why might a real-time system care about this?", "A single push can still take O(n). Reserving capacity up front avoids the spike."],
+      ["Does every push cost the same? Why?", "No. Most only write one item, but the one that finds it full has to copy everything."],
     ],
     ref: "ADM p. 70 to 71",
   },
   {
-    id: "vector-proof", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: "medium",
+    id: "vector-proof", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: 3,
     ask: "People say pushing to a vector is O(1) amortised. Convince me.",
     listen: [
       "Resizes happen at sizes 1, 2, 4, 8 and so on up to n.",
@@ -34,18 +34,82 @@ export const vector: Question[] = [
     ref: "ADM p. 70 to 71",
   },
   {
-    id: "vector-shrink", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: "hard",
-    ask: "A vector doubles when full. Say I also halve it as soon as it is half full. What goes wrong?",
+    id: "vector-array", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: 1,
+    ask: "What is the difference between a normal array and a vector?",
     listen: [
-      "At the boundary, push then pop then push resizes every time.",
-      "Each of those operations costs O(n), so amortised O(1) is lost.",
-      "Fix: only halve when it drops to a quarter full.",
+      "A normal array has a fixed size. A vector grows when it needs to.",
+      "A vector keeps an array inside, usually with some spare room.",
+      "Size is how many items it holds. Capacity is how many would fit.",
     ],
-    cost: [["Bad policy, per operation", "O(n)"], ["Shrink at a quarter", "O(1) amortised"]],
+    cost: [["Access by index, both", "O(1)"], ["Push to a vector, amortised", "O(1)"], ["Push when full", "O(n)"]],
     why: [
-      ["Why does waiting for a quarter fix it?", "After any resize the array is about half full, so it takes O(n) cheap operations before the next resize. They pay for it."],
-      ["Why is a normal growing vector O(1) amortised in the first place?", "Copies total 1 + 2 + 4 + ... + n, less than 2n, across n pushes."],
-      ["Why do many libraries never shrink by themselves?", "The space is often needed again, and shrinking moves elements, which breaks pointers into the array."],
+      ["Why does a vector keep spare room?", "So most pushes only write one item and nothing has to move."],
+      ["Why is reading by index still O(1)?", "The items still sit side by side in one block."],
+      ["Why does it have to copy everything when it grows?", "The items must stay in one block, and the old block has no room."],
+    ],
+    ref: "ADM p. 70 to 71",
+  },
+  {
+    id: "vector-amortised", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: 2,
+    ask: "What does amortised time mean? Explain it using a vector.",
+    listen: [
+      "The average cost per operation over a long run of operations.",
+      "Most pushes cost 1. A few cost a lot because everything is copied.",
+      "Spread across all the pushes, the cost is constant.",
+    ],
+    cost: [["One push, worst", "O(n)"], ["One push, amortised", "O(1)"], ["n pushes in total", "O(n)"]],
+    why: [
+      ["Why is it fair to spread the cost?", "An expensive push can only happen after many cheap ones, so they pay for it."],
+      ["Why do expensive pushes get rarer?", "Capacity doubles, so each gap between resizes is twice as long as the last."],
+      ["Why is amortised O(1) not the same as always O(1)?", "One single push can still be O(n). Only the total is guaranteed."],
+    ],
+    ref: "ADM p. 70 to 71",
+  },
+  {
+    id: "vector-front", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: 2,
+    ask: "Why is adding to the end of a vector cheap, but adding to the front expensive?",
+    listen: [
+      "The end usually has spare room, so nothing moves.",
+      "Adding at the front shifts every item along by one.",
+      "The end is O(1) amortised. The front is O(n) every time.",
+    ],
+    cost: [["Add at the end, amortised", "O(1)"], ["Add at the front", "O(n)"], ["Remove from the end", "O(1)"]],
+    why: [
+      ["Why does every item have to shift?", "Items must stay side by side and in order, so the first slot has to be freed."],
+      ["Why does amortised cost not rescue adding at the front?", "Every single one shifts everything. There are no cheap ones to spread the cost over."],
+      ["Why is adding at the end only amortised O(1)?", "Sometimes it is full and has to copy everything to a bigger block."],
+    ],
+    ref: "ADM p. 70 to 71",
+  },
+  {
+    id: "vector-double", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: 3,
+    ask: "Why does a vector double its size, and not just add a fixed number of slots?",
+    listen: [
+      "Doubling makes resizes rarer as the vector grows.",
+      "Total copying with doubling stays under 2n.",
+      "Adding a fixed number means resizing at a steady rate, and each copy gets bigger.",
+    ],
+    cost: [["Doubling, n pushes", "O(n)"], ["Fixed growth, n pushes", "O(n²)"], ["Resizes when doubling", "O(log n)"]],
+    why: [
+      ["Why is fixed growth O(n²) in total?", "There are about n resizes divided by a constant, and each copies up to n items."],
+      ["Why are there only log n resizes when doubling?", "You can only double about log n times before reaching n."],
+      ["What is the downside of doubling?", "Just after a resize, about half of the space is empty."],
+    ],
+    ref: "ADM p. 70 to 71",
+  },
+  {
+    id: "vector-factor", pool: "vector", topic: "Vector amortised time", short: "Vector", difficulty: 4,
+    ask: "Pushing is O(1) amortised when a vector doubles. Is that still true if it grows by 1.5 times? Explain why.",
+    listen: [
+      "Yes, any fixed multiple above 1 works.",
+      "The copies form a series where each one is a fixed fraction of the next.",
+      "That series adds up to a constant times n.",
+    ],
+    cost: [["Grow by any multiple, per push", "O(1) amortised"], ["Grow by a fixed amount, per push", "O(n) amortised"]],
+    why: [
+      ["Why does the series stay small?", "The last copy is the biggest and each earlier one shrinks by the same ratio, so the sum is a constant times the last."],
+      ["What do you gain and lose with 1.5?", "Less empty space, but more resizes and more copying."],
+      ["Why does adding a fixed amount break the argument?", "Copies then grow by a constant step, like 10, 20, 30, and that adds up to about n²."],
     ],
     ref: "ADM p. 70 to 71",
   },

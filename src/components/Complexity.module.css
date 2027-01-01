@@ -1,0 +1,15 @@
+.complexity li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 0; }
+.complexity li:first-child { padding-top: 0; }
+.complexity li + li { border-top: 1px solid var(--line); }
+.complexity h3 { font-size: 15px; font-weight: 600; line-height: 1.5; font-variation-settings: var(--speech); }
+.complexity h3 span {
+  padding: 1px 5px;
+  margin-left: -5px;
+  border-radius: 4px;
+  background: linear-gradient(var(--cue), var(--cue)) right / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size .35s ease-out;
+}
+.complexity li[data-verdict] h3 span { background-size: 0 100%; }
+.complexity p { font-size: 15px; font-weight: 650; font-variation-settings: var(--mono); }

@@ -2,7 +2,7 @@ import type { Question } from "../types";
 
 export const code: Question[] = [
   {
-    id: "code-list", pool: "code", topic: "Linked list", short: "List", difficulty: "easy",
+    id: "code-list", pool: "code", topic: "Linked list", short: "List", difficulty: 1,
     ask: "Open your linked list. Walk me through inserting at the head, then deleting a node.",
     listen: [
       "Insert: the new node points at the old head, then the head pointer moves to the new node.",
@@ -18,12 +18,12 @@ export const code: Question[] = [
     ref: "ADM p. 71 to 75",
   },
   {
-    id: "code-list-reverse", pool: "code", topic: "Linked list", short: "List", difficulty: "medium",
-    ask: "Using your own linked list, add a reverse method now. Talk me through it as you type.",
+    id: "code-list-reverse", pool: "code", topic: "Linked list", short: "List", difficulty: 3,
+    ask: "How would you reverse a linked list? Explain it with three nodes. No need to write any code.",
     listen: [
       "Keeps three pointers: previous, current and next.",
       "Saves next, points current back at previous, then moves both forward.",
-      "Returns previous as the new head. Types comfortably in their own code.",
+      "Returns previous as the new head.",
     ],
     cost: [["Time", "O(n)"], ["Space, iterative", "O(1)"], ["Space, recursive", "O(n)"]],
     why: [
@@ -34,23 +34,23 @@ export const code: Question[] = [
     ref: "ADM p. 71 to 75",
   },
   {
-    id: "code-tree", pool: "code", topic: "Binary tree", short: "Tree", difficulty: "easy",
-    ask: "Open your binary tree. Show me the node, then trace your in-order traversal on a small tree you make up.",
+    id: "code-tree", pool: "code", topic: "Binary tree", short: "Tree", difficulty: 2,
+    ask: "Open your binary tree. Show me the node, then explain your in-order traversal using a tree with just three nodes.",
     listen: [
       "A node holds a value, a left child and a right child.",
       "In-order: go left, visit the node, go right.",
-      "The trace matches what the code really does.",
+      "The order they give matches what their code does.",
     ],
     cost: [["Traversal time", "O(n)"], ["Traversal space", "O(h)"], ["h, balanced", "O(log n)"], ["h, worst", "O(n)"]],
     why: [
       ["Why does in-order print a binary search tree in sorted order?", "Everything smaller is in the left subtree and everything larger is in the right, and that holds at every node."],
       ["Why is the space O(h) and not O(1)?", "The call stack holds one frame for each level between the root and the current node."],
-      ["Change it to pre-order. Which line moves, and why?", "The visit line moves above the left call, so a node is handled before its children."],
+      ["How is pre-order different, and when would you want it?", "A node is handled before its children, not between them. Useful when parents must come first, such as copying a tree."],
     ],
     ref: "ADM p. 81 to 84",
   },
   {
-    id: "code-graph", pool: "code", topic: "Adjacency list", short: "Graph", difficulty: "easy",
+    id: "code-graph", pool: "code", topic: "Adjacency list", short: "Graph", difficulty: 1,
     ask: "Open your graph. How do you store it, and what happens when you add an edge?",
     listen: [
       "Each vertex maps to a collection of its neighbours.",
@@ -66,8 +66,8 @@ export const code: Question[] = [
     ref: "ADM p. 203 to 207",
   },
   {
-    id: "code-dfs", pool: "code", topic: "Depth-first search", short: "DFS", difficulty: "easy",
-    ask: "Open your recursive depth-first search. Walk me through it on a graph that has a cycle.",
+    id: "code-dfs", pool: "code", topic: "Depth-first search", short: "DFS", difficulty: 2,
+    ask: "Open your recursive depth-first search. Walk me through it on three nodes joined in a loop.",
     listen: [
       "Marks the vertex visited, then recurses into each unvisited neighbour.",
       "The visited check is what stops the cycle looping forever.",
@@ -82,8 +82,8 @@ export const code: Question[] = [
     ref: "ADM p. 221 to 224",
   },
   {
-    id: "code-bfs", pool: "code", topic: "Breadth-first search", short: "BFS", difficulty: "easy",
-    ask: "Open your breadth-first search. Walk me through the while loop and what is in the queue at each step.",
+    id: "code-bfs", pool: "code", topic: "Breadth-first search", short: "BFS", difficulty: 2,
+    ask: "Open your breadth-first search. Walk me through the while loop and tell me what the queue is for.",
     listen: [
       "Queue starts with the source, already marked visited.",
       "Each loop removes the front, then marks and adds its unvisited neighbours.",
@@ -93,7 +93,87 @@ export const code: Question[] = [
     why: [
       ["Why mark a vertex when it joins the queue, not when it leaves?", "Otherwise several neighbours can add the same vertex before it is processed, so it is queued more than once."],
       ["Why does this find shortest paths, and when does it stop working?", "It explores in layers, so the first visit uses the fewest edges. With unequal weights, fewest edges is not cheapest."],
-      ["Swap the queue for a stack. What changes, and why?", "The newest vertex is explored first, so it goes deep like DFS and loses the shortest path property."],
+      ["What would happen with a stack instead of a queue, and why?", "The newest vertex is explored first, so it goes deep like DFS and loses the shortest path property."],
+    ],
+    ref: "ADM p. 212 to 217",
+  },
+  {
+    id: "code-list-array", pool: "code", topic: "Linked list", short: "List", difficulty: 2,
+    ask: "Open your linked list. How is a linked list different from an array?",
+    listen: [
+      "A linked list keeps separate nodes joined by pointers. An array is one continuous block.",
+      "An array jumps straight to any position. A list has to walk there from the head.",
+      "Adding at the head of a list moves nothing. Adding at the front of an array shifts everything.",
+    ],
+    cost: [["List, reach item i", "O(n)"], ["Array, reach item i", "O(1)"], ["List, insert at head", "O(1)"], ["Array, insert at front", "O(n)"]],
+    why: [
+      ["Why can an array jump straight to item i?", "Items are the same size and sit side by side, so the address is simple arithmetic from the start."],
+      ["Why can a linked list not do that?", "Nodes can be anywhere in memory. Only the node before knows where the next one is."],
+      ["Why does a linked list use more memory per item?", "Each node stores a pointer as well as its value."],
+    ],
+    ref: "ADM p. 71 to 75",
+  },
+  {
+    id: "code-tree-orders", pool: "code", topic: "Binary tree", short: "Tree", difficulty: 2,
+    ask: "Open your binary tree. What is the difference between pre-order, in-order and post-order?",
+    listen: [
+      "Pre-order: node, left, right.",
+      "In-order: left, node, right.",
+      "Post-order: left, right, node.",
+    ],
+    cost: [["Any of the three, time", "O(n)"], ["Any of the three, space", "O(h)"]],
+    why: [
+      ["Why do all three take O(n)?", "Each one visits every node exactly once. Only the order changes."],
+      ["Why does post-order handle the root last?", "Both subtrees have to finish before the node itself is handled."],
+      ["Why are all three a kind of depth-first search?", "They go all the way down one side before coming back for the other."],
+    ],
+    ref: "ADM p. 81 to 84",
+  },
+  {
+    id: "code-graph-directed", pool: "code", topic: "Adjacency list", short: "Graph", difficulty: 2,
+    ask: "Open your graph. How does storing a directed graph differ from storing an undirected one?",
+    listen: [
+      "Undirected: each edge goes in both vertices' lists.",
+      "Directed: it only goes in the list of the vertex it leaves.",
+      "Can say which kind their own graph is.",
+    ],
+    cost: [["Space", "O(V + E)"], ["List all neighbours", "O(degree)"], ["Add an edge", "O(1)"]],
+    why: [
+      ["Why does an undirected edge appear twice?", "You can travel it from either end, so both ends have to list it."],
+      ["Why is the space V plus E, not just E?", "Every vertex needs its own list, even if it has no edges."],
+      ["Why is it hard to find the edges coming into a vertex in a directed graph?", "Lists only hold outgoing edges, so you have to look through every list."],
+    ],
+    ref: "ADM p. 203 to 207",
+  },
+  {
+    id: "code-dfs-bfs", pool: "code", topic: "Depth-first search", short: "DFS", difficulty: 3,
+    ask: "Open your depth-first search. How is it different from breadth-first search?",
+    listen: [
+      "DFS follows one path as deep as it can, then backs up.",
+      "BFS visits everything one step away, then two steps, and so on.",
+      "DFS uses a stack, here the call stack. BFS uses a queue.",
+    ],
+    cost: [["Both, time", "O(V + E)"], ["Both, space at worst", "O(V)"]],
+    why: [
+      ["Why does recursion behave like a stack?", "The latest call finishes first, so the search always continues from the newest vertex."],
+      ["Why are both O(V + E)?", "Each vertex is handled once and each list of neighbours is read once, whatever the order."],
+      ["Why does DFS not find shortest paths?", "It may reach a vertex by a long route before it ever tries a shorter one."],
+    ],
+    ref: "ADM p. 221 to 224",
+  },
+  {
+    id: "code-bfs-shortest", pool: "code", topic: "Breadth-first search", short: "BFS", difficulty: 3,
+    ask: "Open your breadth-first search. Why does it find the path with the fewest edges?",
+    listen: [
+      "It visits vertices in layers: distance 1, then 2, then 3.",
+      "The queue keeps that order, because earlier vertices come out first.",
+      "So the first time a vertex is reached is by the fewest edges.",
+    ],
+    cost: [["Time", "O(V + E)"], ["Space", "O(V)"]],
+    why: [
+      ["Why does the queue keep the layers in order?", "First in, first out. Everything in one layer joins before anything in the next."],
+      ["Why does it need to remember visited vertices?", "Without that, a cycle would keep adding the same vertices forever."],
+      ["Why does it stop working when edges have different weights?", "Two cheap edges can cost less than one expensive edge, but BFS only counts edges."],
     ],
     ref: "ADM p. 212 to 217",
   },

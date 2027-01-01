@@ -1,12 +1,6 @@
+import type { Difficulty } from "./difficulty";
+
 export type PoolId = "code" | "vector" | "sort" | "ds" | "tough" | "adm" | "bits" | "pattern";
-
-export type Difficulty = "easy" | "medium" | "hard";
-
-export interface Pool {
-  name: string;
-  /** Minutes to allow for one question. */
-  minutes: number;
-}
 
 export interface Question {
   id: string;

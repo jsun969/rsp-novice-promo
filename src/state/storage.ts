@@ -1,6 +1,6 @@
 import { hasQuestion } from "../data/questions";
-import { newSlots } from "../lib/picker";
-import type { InterviewState } from "./types";
+import { newSlots, swapQuestion } from "../lib/picker";
+import type { InterviewState, Slot } from "./types";
 
 const KEY = "novice-promotion";
 
@@ -15,11 +15,21 @@ export const freshState = (): InterviewState => ({
   since: null,
 });
 
+/** Swaps out questions that have left the bank since the set was saved. */
+function repairSlots(slots: Slot[]): Slot[] {
+  const repaired = [...slots];
+  slots.forEach((slot, i) => {
+    if (hasQuestion(slot.id)) return;
+    const others = repaired.filter((other, j) => j !== i && hasQuestion(other.id));
+    repaired[i] = swapQuestion({ ...slot, seen: [] }, others);
+  });
+  return repaired;
+}
+
 export function loadState(): InterviewState {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as InterviewState | null;
-    // A question may have been removed from the bank since this was saved.
-    if (saved?.slots?.every((slot) => hasQuestion(slot.id))) return saved;
+    if (saved?.slots) return { ...saved, slots: repairSlots(saved.slots) };
   } catch {
     // Unreadable data: start again.
   }

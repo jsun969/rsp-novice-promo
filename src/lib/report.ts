@@ -1,7 +1,8 @@
 import { CHECKLIST } from "../data/checklist";
-import { POOLS } from "../data/pools";
+import { POOL_NAMES } from "../data/pools";
 import { getQuestion } from "../data/questions";
 import { averageDifficulty } from "./picker";
+import { suggestMark } from "./suggestMark";
 import type { InterviewState } from "../state/types";
 
 export function buildReport(state: InterviewState, elapsedMs: number, averageMark: number | null) {
@@ -20,12 +21,15 @@ export function buildReport(state: InterviewState, elapsedMs: number, averageMar
         const question = getQuestion(slot.id);
         const answer = state.answers[slot.id];
         return {
-          type: POOLS[slot.pool].name,
+          type: POOL_NAMES[slot.pool],
           topic: question.topic,
           difficulty: question.difficulty,
           question: question.ask,
+          result: answer?.main ?? null,
           mark: answer?.mark || null,
+          suggestedMark: suggestMark(answer),
           followUps: question.why.map(([ask], i) => ({ question: ask, result: answer?.why[i] ?? null })),
+          complexity: question.cost.map(([operation, bigO], i) => ({ operation, bigO, result: answer?.cost?.[i] ?? null })),
           notes: answer?.note ?? "",
         };
       }),

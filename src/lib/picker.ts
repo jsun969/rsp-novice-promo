@@ -1,4 +1,4 @@
-import { DIFFICULTY_POINTS, SET_DIFFICULTY } from "../data/difficulty";
+import { SET_DIFFICULTY } from "../data/difficulty";
 import { EXTRA_POOLS, PLAN } from "../data/pools";
 import { getQuestion, QUESTIONS } from "../data/questions";
 import type { PoolId } from "../data/types";
@@ -15,7 +15,7 @@ function pick(pool: PoolId, others: readonly Slot[], avoid: readonly string[]): 
 }
 
 export const averageDifficulty = (slots: readonly Slot[]) =>
-  slots.reduce((sum, slot) => sum + DIFFICULTY_POINTS[getQuestion(slot.id).difficulty], 0) / slots.length;
+  slots.reduce((sum, slot) => sum + getQuestion(slot.id).difficulty, 0) / slots.length;
 
 const DRAWS = 1000;
 

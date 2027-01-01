@@ -1,19 +1,17 @@
-import type { Pool, PoolId } from "./types";
+import type { PoolId } from "./types";
 
-export const MIN_MINUTES = 40;
-
-export const POOLS: Record<PoolId, Pool> = {
-  code: { name: "Their code", minutes: 3 },
-  vector: { name: "Amortised time", minutes: 3 },
-  sort: { name: "Sorting", minutes: 5 },
-  ds: { name: "Data structure", minutes: 5 },
-  tough: { name: "Tough algorithm", minutes: 6 },
-  adm: { name: "ADM topic", minutes: 4 },
-  bits: { name: "Bit manipulation", minutes: 3 },
-  pattern: { name: "Design pattern", minutes: 4 },
+export const POOL_NAMES: Record<PoolId, string> = {
+  code: "Their code",
+  vector: "Amortised time",
+  sort: "Sorting",
+  ds: "Data structure",
+  tough: "Tough algorithm",
+  adm: "ADM topic",
+  bits: "Bit manipulation",
+  pattern: "Design pattern",
 };
 
-/** One interview, in the order asked. Follows references/req.txt and adds up to 51 minutes. */
+/** One interview, in the order asked. Follows references/req.txt. */
 export const PLAN: PoolId[] = ["code", "code", "vector", "sort", "ds", "ds", "tough", "tough", "adm", "adm", "bits", "pattern"];
 
 /** Pools that "Add question" draws from. */

@@ -1,14 +1,15 @@
 import Shuffle from "lucide-solid/icons/shuffle";
 import Trash from "lucide-solid/icons/trash";
 import { createEffect, on, Show } from "solid-js";
-import { POOLS } from "../data/pools";
 import { getQuestion } from "../data/questions";
 import { DEAL, LEAVE, play, RISE } from "../lib/motion";
-import { changeQuestion, removeQuestion, state } from "../state/interview";
+import { changeQuestion, removeQuestion, state, verdictOf } from "../state/interview";
 import type { Slot } from "../state/types";
 import { AnswerGuide } from "./AnswerGuide";
 import { Button } from "./Button";
+import { Complexity } from "./Complexity";
 import { Difficulty } from "./Difficulty";
+import { Judge } from "./Judge";
 import { MarkPanel } from "./MarkPanel";
 import { PoolIcon } from "./PoolIcon";
 import styles from "./QuestionCard.module.css";
@@ -16,7 +17,7 @@ import { WhyChain } from "./WhyChain";
 
 export function QuestionCard(props: { slot: Slot; index: number }) {
   let article!: HTMLElement;
-  let cue!: HTMLParagraphElement;
+  let cue!: HTMLDivElement;
   let leaving = false;
   const question = () => getQuestion(props.slot.id);
 
@@ -44,18 +45,30 @@ export function QuestionCard(props: { slot: Slot; index: number }) {
       <div class={styles.meta}>
         <h2><PoolIcon pool={props.slot.pool} />{question().topic}</h2>
         <Difficulty level={question().difficulty} />
-        <p>{POOLS[props.slot.pool].minutes} min, {question().ref}</p>
+        <p>{question().ref}</p>
         <Show when={props.slot.added}>
           <Button onClick={remove}><Trash />Remove</Button>
         </Show>
         <Button onClick={() => changeQuestion(props.index)}><Shuffle />Change question</Button>
       </div>
-      <p ref={cue} class={styles.cue}>{question().ask}</p>
-      <Show when={!state.hush}>
-        <AnswerGuide question={question()} />
-      </Show>
-      <WhyChain question={question()} />
-      <MarkPanel question={question()} />
+      <div ref={cue} class={styles.cue} data-verdict={verdictOf(question().id, "main")}>
+        <p>{question().ask}</p>
+        <Judge questionId={question().id} part="main" />
+      </div>
+      <div class={styles.body}>
+        <div>
+          <Show when={!state.hush}>
+            <AnswerGuide question={question()} />
+          </Show>
+          <WhyChain question={question()} />
+        </div>
+        <div class={styles.side}>
+          <Show when={question().cost.length}>
+            <Complexity question={question()} />
+          </Show>
+          <MarkPanel question={question()} />
+        </div>
+      </div>
     </article>
   );
 }

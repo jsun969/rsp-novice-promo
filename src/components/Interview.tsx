@@ -3,10 +3,10 @@ import { createEffect, createSignal, For, on, onCleanup, onMount } from "solid-j
 import { play, RISE, scrollToElement } from "../lib/motion";
 import { addQuestion, canAddQuestion, regenerate, state } from "../state/interview";
 import { Button } from "./Button";
-import { Clock } from "./Clock";
 import styles from "./Interview.module.css";
 import { QuestionCard } from "./QuestionCard";
 import { Timeline } from "./Timeline";
+import { Toolbar } from "./Toolbar";
 
 export function Interview() {
   let list!: HTMLDivElement;
@@ -31,7 +31,7 @@ export function Interview() {
   return (
     <>
       <div class={styles.bar}>
-        <Clock
+        <Toolbar
           onRegenerate={() => {
             regenerate();
             for (const card of list.children) void play(card, RISE, { duration: 360 });

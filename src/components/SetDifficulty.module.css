@@ -1,5 +1,9 @@
-.difficulty { position: absolute; left: 0; bottom: 1px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; transition: color .2s; }
-.difficulty svg { width: 16px; height: 16px; }
-.difficulty b { display: inline-block; font-weight: 750; font-variation-settings: var(--mono); }
-.difficulty[data-balance=harder] { color: var(--missed); }
-.difficulty[data-balance=easier] { color: var(--got); }
+.difficulty { display: flex; align-items: center; gap: 10px; white-space: nowrap; --tone: var(--ink); }
+.difficulty[data-balance=harder] { --tone: var(--missed); }
+.difficulty[data-balance=easier] { --tone: var(--got); }
+.difficulty > span { font-size: 26px; color: var(--tone); transition: color .2s; }
+.score { font-size: 15px; line-height: 1; color: var(--mute); font-variation-settings: var(--mono); }
+.score b { display: inline-block; font-size: 24px; font-weight: 750; color: var(--tone); transition: color .2s; }
+.difficulty h2, .verdict { font-size: 14px; line-height: 18px; }
+.difficulty h2 { font-weight: 650; }
+.verdict { color: var(--tone); transition: color .2s; }

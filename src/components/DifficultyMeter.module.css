@@ -1,0 +1,9 @@
+/* Sized by the parent's font size. */
+.meter { display: inline-flex; align-items: flex-end; gap: .16em; height: 1em; }
+.meter i { position: relative; width: .26em; border-radius: .08em; background: color-mix(in srgb, currentColor 22%, transparent); overflow: hidden; }
+.meter i:nth-child(1) { height: 36%; }
+.meter i:nth-child(2) { height: 52%; }
+.meter i:nth-child(3) { height: 68%; }
+.meter i:nth-child(4) { height: 84%; }
+.meter i:nth-child(5) { height: 100%; }
+.meter i::after { content: ""; position: absolute; inset: 0; background: currentColor; transform: scaleX(var(--fill)); transform-origin: left; transition: transform .3s; }

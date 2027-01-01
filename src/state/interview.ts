@@ -1,11 +1,11 @@
 import { createEffect, createRoot, createSignal } from "solid-js";
 import { createStore, produce, unwrap } from "solid-js/store";
-import { POOLS } from "../data/pools";
 import type { ChecklistSection } from "../data/types";
 import { averageDifficulty, extraSlot, newSlots, swapQuestion } from "../lib/picker";
 import { buildReport, downloadJson, reportFilename } from "../lib/report";
+import { suggestMark } from "../lib/suggestMark";
 import { freshState, loadState, saveState } from "./storage";
-import type { Answer, Tab, Verdict } from "./types";
+import type { Answer, Part, Tab, Verdict } from "./types";
 import { dismissUndo, offerUndo } from "./undo";
 
 const [state, setState] = createStore(loadState());
@@ -17,9 +17,12 @@ createRoot(() => createEffect(() => saveState(state)));
 /* ---------- Derived ---------- */
 
 export const markOf = (questionId: string) => state.answers[questionId]?.mark ?? 0;
-export const verdictOf = (questionId: string, index: number) => state.answers[questionId]?.why[index];
+export const verdictOf = (questionId: string, part: Part) => {
+  const answer = state.answers[questionId];
+  return part === "main" ? answer?.main : answer?.[part[0]]?.[part[1]];
+};
+export const suggestedMarkOf = (questionId: string) => suggestMark(state.answers[questionId]);
 export const noteOf = (questionId: string) => state.answers[questionId]?.note ?? "";
-export const plannedMinutes = () => state.slots.reduce((sum, slot) => sum + POOLS[slot.pool].minutes, 0);
 
 export const setDifficulty = () => averageDifficulty(state.slots);
 
@@ -66,10 +69,17 @@ export const setMark = (questionId: string, mark: number) => updateAnswer(questi
 export const setNote = (questionId: string, note: string) => updateAnswer(questionId, (a) => void (a.note = note));
 
 /** Choosing the same verdict again clears it. */
-export const toggleVerdict = (questionId: string, index: number, verdict: Verdict) =>
+export const toggleVerdict = (questionId: string, part: Part, verdict: Verdict) =>
   updateAnswer(questionId, (a) => {
-    if (a.why[index] === verdict) delete a.why[index];
-    else a.why[index] = verdict;
+    const next = verdictOf(questionId, part) === verdict ? undefined : verdict;
+    if (part === "main") {
+      a.main = next;
+      return;
+    }
+    const [group, index] = part;
+    if (!a[group]) a[group] = {};
+    if (next) a[group][index] = next;
+    else delete a[group][index];
   });
 
 /* ---------- Questions ---------- */

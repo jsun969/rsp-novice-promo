@@ -2,8 +2,8 @@ import type { Question } from "../types";
 
 export const patterns: Question[] = [
   {
-    id: "singleton-core", pool: "pattern", topic: "Singleton", short: "Singleton", difficulty: "easy",
-    ask: "What is the singleton pattern? Tell me how you would write one.",
+    id: "singleton-core", pool: "pattern", topic: "Singleton", short: "Singleton", difficulty: 1,
+    ask: "What is the singleton pattern? Describe how one works.",
     listen: [
       "One instance for the whole program, with one place to get it.",
       "Private constructor, a static field for the instance, a static getInstance method.",
@@ -19,29 +19,12 @@ export const patterns: Question[] = [
     ref: "CTCI chapter 7, not in ADM",
   },
   {
-    id: "singleton-logger", pool: "pattern", topic: "Singleton", short: "Singleton", difficulty: "medium",
-    ask: "The whole app needs one shared logger. Would you make it a singleton? Explain the pattern and argue for your choice.",
-    listen: [
-      "Singleton: private constructor, one static instance, a global way to reach it.",
-      "For: one file handle, easy to reach, consistent settings.",
-      "Against: hidden dependency. Creating one and passing it in is the alternative.",
-    ],
-    cost: [],
-    why: [
-      ["Why does a singleton make testing harder?", "Code reaches for the real one itself, so you cannot easily hand it a fake, and state carries over between tests."],
-      ["Why does passing it in help?", "The dependency shows in the constructor, and a test can supply its own. You still create only one."],
-      ["Two threads ask for it at the same moment. What can happen, and why?", "Both see no instance and create two. Create it at startup, or guard creation with a lock."],
-      ["Why is a shared logger a safer singleton than shared user data?", "Logging mostly only writes and rarely changes behaviour. Shared mutable data links distant parts of the program."],
-    ],
-    ref: "CTCI chapter 7, not in ADM",
-  },
-  {
-    id: "factory-core", pool: "pattern", topic: "Factory", short: "Factory", difficulty: "easy",
-    ask: "What problem does the factory pattern solve? Give me an example.",
+    id: "factory-core", pool: "pattern", topic: "Factory", short: "Factory", difficulty: 2,
+    ask: "What is the factory pattern, and what problem does it solve?",
     listen: [
       "Moves the decision of which class to create into one place.",
       "Callers ask for what they need and get back a shared interface.",
-      "A concrete example: a game creating enemies by type, or a parser chosen by file extension.",
+      "Adding a new class means changing the factory, not every caller.",
     ],
     cost: [],
     why: [
@@ -53,19 +36,82 @@ export const patterns: Question[] = [
     ref: "CTCI chapter 7, not in ADM",
   },
   {
-    id: "factory-refactor", pool: "pattern", topic: "Factory", short: "Factory", difficulty: "medium",
-    ask: "The same switch statement that creates a Circle, Square or Triangle appears in five files. How would you fix it?",
+    id: "singleton-global", pool: "pattern", topic: "Singleton", short: "Singleton", difficulty: 3,
+    ask: "How is a singleton different from a global variable?",
     listen: [
-      "Move creation into one factory, such as createShape(type).",
-      "All three implement a Shape interface, and callers use only that.",
-      "Adding a shape now changes the factory, not five files.",
+      "Both can be reached from anywhere.",
+      "A singleton makes sure only one is ever created. A global variable does not.",
+      "A singleton controls when it is created and can hide how it works inside.",
     ],
     cost: [],
     why: [
-      ["Why is the repeated switch a problem if it works today?", "Each new shape means finding all five. Miss one and you have a bug the compiler may not catch."],
-      ["There is still one switch in the factory. Why is that fine?", "The decision has to be made somewhere. One place is easy to find, test and change."],
-      ["Could you remove even that switch? Why would you?", "Keep a map from type to constructor. New shapes register themselves and the factory never changes."],
-      ["How is the factory method version different, and why use it?", "Subclasses override a create method, so the type depends on which subclass runs, not on a parameter."],
+      ["Why can a singleton be created later than a global?", "It can wait until someone first asks for it."],
+      ["Why do they share the same main drawback?", "Anything can use or change them, so it is hard to see who depends on what."],
+      ["Why does a private constructor matter here?", "It stops anyone else from making a second one."],
+    ],
+    ref: "CTCI chapter 7, not in ADM",
+  },
+  {
+    id: "singleton-drawbacks", pool: "pattern", topic: "Singleton", short: "Singleton", difficulty: 3,
+    ask: "Why do some people think singletons are a bad idea?",
+    listen: [
+      "Any part of the program can reach it, so dependencies are hidden.",
+      "Its state lives on, so one part can affect another.",
+      "It makes tests harder to keep separate.",
+    ],
+    cost: [],
+    why: [
+      ["Why are hidden dependencies a problem?", "You cannot tell what a class needs by looking at how it is created."],
+      ["Why do tests affect each other?", "They share the same instance, so changes from one test are still there in the next."],
+      ["What is the usual alternative?", "Create one object and pass it to whatever needs it."],
+    ],
+    ref: "CTCI chapter 7, not in ADM",
+  },
+  {
+    id: "singleton-threads", pool: "pattern", topic: "Singleton", short: "Singleton", difficulty: 4,
+    ask: "How can a program end up with two copies of a singleton when it has several threads?",
+    listen: [
+      "Two threads ask for it at the same moment, before it exists.",
+      "Both see that it is missing, so both create one.",
+      "Fix: let only one thread in at a time, or create it before the threads start.",
+    ],
+    cost: [],
+    why: [
+      ["Why does a lock fix it?", "The second thread waits, then sees that the instance already exists."],
+      ["Why not lock every single time?", "It is only needed the first time. After that it just slows things down."],
+      ["Why does creating it at the start avoid the problem?", "It already exists before any thread can ask."],
+    ],
+    ref: "CTCI chapter 7, not in ADM",
+  },
+  {
+    id: "factory-direct", pool: "pattern", topic: "Factory", short: "Factory", difficulty: 2,
+    ask: "What is the difference between creating an object yourself and getting it from a factory?",
+    listen: [
+      "Creating it yourself ties you to one exact class.",
+      "With a factory you ask for what you need, and it picks the class.",
+      "You only rely on what all the classes have in common.",
+    ],
+    cost: [],
+    why: [
+      ["Why is being tied to one class a problem?", "If that class changes or gets replaced, every place that creates it has to change."],
+      ["Why do the classes need something in common?", "You use the result without knowing which one you got."],
+      ["What does a factory cost you?", "One more layer to read through."],
+    ],
+    ref: "CTCI chapter 7, not in ADM",
+  },
+  {
+    id: "factory-kinds", pool: "pattern", topic: "Factory", short: "Factory", difficulty: 4,
+    ask: "What is the difference between the factory method and the abstract factory?",
+    listen: [
+      "Factory method: one method creates one kind of object, and subclasses decide which.",
+      "Abstract factory: an object that creates a whole family of matching objects.",
+      "Both hide the exact classes from whoever uses them.",
+    ],
+    cost: [],
+    why: [
+      ["Why does the factory method use subclasses?", "Each subclass can create a different type without changing the shared code."],
+      ["Why group a family of objects together?", "So the parts always match, such as buttons and menus in the same style."],
+      ["Why is adding a new kind of product hard with an abstract factory?", "Every factory in the family has to learn to create it."],
     ],
     ref: "CTCI chapter 7, not in ADM",
   },

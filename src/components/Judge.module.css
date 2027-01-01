@@ -1,0 +1,12 @@
+.judge { flex: none; display: flex; }
+.judge button { min-height: 32px; padding: 3px 9px; border: 1.5px solid var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color .15s, color .15s; }
+.judge button + button { margin-left: -1.5px; }
+.judge button:first-child { border-radius: 8px 0 0 8px; }
+.judge button:last-child { border-radius: 0 8px 8px 0; }
+.judge button:hover { background: rgb(20 33 61 / .1); }
+.judge button:focus-visible { z-index: 1; }
+.judge [aria-pressed=true] { color: #fff; }
+.judge [data-value=got][aria-pressed=true] { background: var(--got); }
+.judge [data-value=hint][aria-pressed=true] { background: var(--hint); }
+.judge [data-value=partly][aria-pressed=true] { background: var(--partly); }
+.judge [data-value=missed][aria-pressed=true] { background: var(--missed); }

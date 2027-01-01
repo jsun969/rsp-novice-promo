@@ -2,7 +2,7 @@ import type { Question } from "../types";
 
 export const dataStructures: Question[] = [
   {
-    id: "uf-core", pool: "ds", topic: "Union-find", short: "Union-find", difficulty: "medium",
+    id: "uf-core", pool: "ds", topic: "Union-find", short: "Union-find", difficulty: 3,
     ask: "What is union-find for? Walk me through find and union, and how you keep them fast.",
     listen: [
       "Tracks which items are in the same group. Each group is a tree of parent pointers, named by its root.",
@@ -20,25 +20,8 @@ export const dataStructures: Question[] = [
     ref: "ADM p. 250 to 253, 458",
   },
   {
-    id: "uf-components", pool: "ds", topic: "Union-find", short: "Union-find", difficulty: "medium",
-    ask: "Friendships arrive one at a time. After each one, tell me how many friend groups there are. Which data structure, and how does it work?",
-    listen: [
-      "Union-find, with a counter that starts at n.",
-      "For each pair, find both roots. If they differ, union them and subtract one.",
-      "Explains parent pointers, union by size and path compression.",
-    ],
-    cost: [["Each friendship", "almost O(1) amortised"], ["BFS after each one", "O(V + E)"], ["Space", "O(n)"]],
-    why: [
-      ["Why not run BFS after every friendship?", "Each run rescans the whole graph. Union-find only touches two short paths."],
-      ["Why only subtract one when the roots differ?", "Same root means they were already in one group, so nothing merged."],
-      ["Why compare roots and not parents?", "Two people in one group can have different parents. Only the root names the group."],
-      ["What if friendships can also end?", "Union-find cannot split groups. Process the events backwards if known in advance, or rebuild."],
-    ],
-    ref: "ADM p. 250 to 253, 458",
-  },
-  {
-    id: "heap-core", pool: "ds", topic: "Heap", short: "Heap", difficulty: "medium",
-    ask: "How does a binary heap work? Walk me through an insert and an extract-min.",
+    id: "heap-core", pool: "ds", topic: "Heap", short: "Heap", difficulty: 3,
+    ask: "How does a binary heap work? Explain an insert and an extract-min. Three or four numbers are enough.",
     listen: [
       "A complete binary tree where each parent is no larger than its children.",
       "Insert: add at the end, then swap upwards while smaller than the parent.",
@@ -46,7 +29,7 @@ export const dataStructures: Question[] = [
     ],
     cost: [["Insert", "O(log n)"], ["Extract-min", "O(log n)"], ["Peek", "O(1)"], ["Build from array", "O(n)"], ["Search", "O(n)"]],
     why: [
-      ["Why can it live in an array with no pointers?", "The tree has no gaps, so positions are arithmetic. From index 1, children of k are 2k and 2k + 1, parent is k / 2 rounded down."],
+      ["Why can it live in an array with no pointers?", "The tree fills level by level with no gaps, so a node's position alone tells you where its parent and children are."],
       ["Why swap down with the smaller child?", "The one that moves up becomes the parent of the other, so it has to be the smaller."],
       ["Why move the last item to the root, not the smaller child?", "Removing the last item keeps the tree complete. Pulling children up leaves a gap in the middle."],
       ["Why is building a heap O(n) and not O(n log n)?", "Bubbling down from the bottom, half the nodes are leaves and do nothing. Few nodes are high up, and the sum converges to O(n)."],
@@ -55,24 +38,7 @@ export const dataStructures: Question[] = [
     ref: "ADM p. 116 to 123",
   },
   {
-    id: "heap-median", pool: "ds", topic: "Heap", short: "Heap", difficulty: "hard",
-    ask: "Numbers arrive one at a time and I can ask for the median at any moment. How would you use heaps, and how do those heaps work?",
-    listen: [
-      "A max-heap for the lower half and a min-heap for the upper half.",
-      "Add to the correct side, then move one root across if the sizes differ by more than one.",
-      "The median is one root, or the mean of both. Explains bubble up and bubble down.",
-    ],
-    cost: [["Add a number", "O(log n)"], ["Get median", "O(1)"], ["Space", "O(n)"]],
-    why: [
-      ["Why is the lower half a max-heap?", "The median sits at the boundary, so you need the largest of the small numbers at the top."],
-      ["Why keep the sizes within one of each other?", "That is what puts the middle value at a root."],
-      ["Why not keep a sorted array?", "Finding the spot is O(log n), but shifting everything to make room is O(n)."],
-      ["Why is adding O(log n)?", "A new item moves at most one level at a time and a complete tree has O(log n) levels. Rebalancing is a constant number of heap operations."],
-    ],
-    ref: "ADM p. 116 to 123",
-  },
-  {
-    id: "bst-delete", pool: "ds", topic: "Binary search tree", short: "BST", difficulty: "medium",
+    id: "bst-delete", pool: "ds", topic: "Binary search tree", short: "BST", difficulty: 3,
     ask: "Explain search and insert in a binary search tree, then how you delete a node with two children.",
     listen: [
       "Smaller keys left, larger keys right, at every node.",
@@ -90,11 +56,11 @@ export const dataStructures: Question[] = [
     ref: "ADM p. 81 to 86",
   },
   {
-    id: "bst-valid", pool: "ds", topic: "Binary search tree", short: "BST", difficulty: "medium",
+    id: "bst-valid", pool: "ds", topic: "Binary search tree", short: "BST", difficulty: 2,
     ask: "What makes a tree a binary search tree? How would you check that one is valid?",
     listen: [
       "Every key in the left subtree is smaller, every key in the right is larger. Not only the direct children.",
-      "Pass a low and high limit down the recursion, or check that in-order is strictly increasing.",
+      "Each node has to stay between limits set by its ancestors. Or check that in-order gives increasing keys.",
       "Gives a tree that passes the child-only check but is invalid.",
     ],
     cost: [["Validate, time", "O(n)"], ["Validate, space", "O(h)"], ["Search", "O(h)"]],
@@ -107,11 +73,12 @@ export const dataStructures: Question[] = [
     ref: "ADM p. 81 to 86",
   },
   {
-    id: "balanced-avl", pool: "ds", topic: "Balanced tree", short: "AVL", difficulty: "hard",
-    ask: "How does an AVL tree keep itself balanced? Draw or describe a rotation.",
+    id: "balanced-avl", pool: "ds", topic: "Balanced tree", short: "AVL", difficulty: 4,
+    ask: "How does an AVL tree keep itself balanced? Add 1, 2, 3 in order to show me one rotation.",
     listen: [
       "At every node, the two subtree heights differ by at most one.",
-      "After an insert, walk back up, update heights, and rotate at the first node that breaks the rule.",
+      "After an insert, check the nodes above it and rotate at the first one that breaks the rule.",
+      "Adding 1, 2, 3 leans right, so one left rotation makes 2 the root.",
       "Four cases: left-left and right-right need one rotation, left-right and right-left need two.",
     ],
     cost: [["Search, insert, delete", "O(log n)"], ["One rotation", "O(1)"], ["Height", "about 1.44 log n at most"]],
@@ -119,13 +86,13 @@ export const dataStructures: Question[] = [
       ["Why does a rotation not break the search order?", "The middle subtree holds keys between the two rotated nodes, and it ends up between them again. In-order is unchanged."],
       ["Why does the height rule guarantee O(log n)?", "The fewest nodes at height h is N(h - 1) + N(h - 2) + 1. That grows like Fibonacci, so height is logarithmic."],
       ["Why does left-right need two rotations?", "One rotation just moves the heavy middle subtree across. Rotating the child first turns it into the left-left case."],
-      ["Why would you pick a red-black tree over this?", "AVL is stricter, so lookups are slightly faster, but it can rotate more on updates. Red-black suits frequent writes."],
+      ["How is a red-black tree different?", "AVL is stricter, so lookups are slightly faster, but it can rotate more on updates. Red-black suits frequent writes."],
       ["Why bother balancing at all?", "Sorted inserts turn a plain tree into a linked list with O(n) operations."],
     ],
     ref: "ADM p. 86, 443",
   },
   {
-    id: "balanced-rb", pool: "ds", topic: "Balanced tree", short: "Red-black", difficulty: "hard",
+    id: "balanced-rb", pool: "ds", topic: "Balanced tree", short: "Red-black", difficulty: 5,
     ask: "What rules does a red-black tree follow, and how do they keep the tree balanced?",
     listen: [
       "Nodes are red or black. The root and the null leaves are black.",
@@ -142,7 +109,7 @@ export const dataStructures: Question[] = [
     ref: "ADM p. 86, 443",
   },
   {
-    id: "trie-core", pool: "ds", topic: "Trie", short: "Trie", difficulty: "easy",
+    id: "trie-core", pool: "ds", topic: "Trie", short: "Trie", difficulty: 2,
     ask: "How would a trie store cat, car and dog? Walk me through an insert and a search.",
     listen: [
       "One character per edge or node. cat and car share c and a, dog gets its own branch.",
@@ -154,24 +121,167 @@ export const dataStructures: Question[] = [
       ["Why does search time not depend on how many words are stored?", "You take one step per character of the query. Other words sit on branches you never visit."],
       ["Why do you need an end of word mark?", "Without it, searching for ca would succeed because cat passes through it."],
       ["Why use a trie when a hash set also finds a word in O(L)?", "Prefix questions. A hash set has to check every word. A trie walks to the prefix and reads what is below."],
-      ["Array of 26 children or a hash map per node? Why?", "An array is fast but wastes space on empty slots. A map saves space with sparse children or large alphabets, with more overhead per step."],
+      ["When does a trie save space, and when does it waste it?", "Shared prefixes are stored once, so similar words save space. Words with little in common need a node for almost every letter."],
     ],
     ref: "ADM p. 448",
   },
   {
-    id: "trie-autocomplete", pool: "ds", topic: "Trie", short: "Trie", difficulty: "medium",
-    ask: "Design autocomplete for a search box. Which data structure, and what happens on each key press?",
+    id: "uf-root", pool: "ds", topic: "Union-find", short: "Union-find", difficulty: 2,
+    ask: "In union-find, how can you tell whether two items are in the same group?",
     listen: [
-      "A trie. Walk down the prefix, then collect words from that subtree.",
-      "Each new key press moves one node down from where you already are.",
-      "Explains node contents: children, end mark, maybe a popularity count.",
+      "Each group is a tree, and the root stands for the whole group.",
+      "Follow parents up from each item to its root.",
+      "Same root means same group.",
     ],
-    cost: [["Walk to prefix, length P", "O(P)"], ["Collect all matches", "O(subtree size)"], ["With top k stored per node", "O(P + k)"]],
+    cost: [["Find, tree height h", "O(h)"], ["Find, with both speed-ups", "almost O(1) amortised"], ["Space", "O(n)"]],
     why: [
-      ["Why not use a hash set of all the words?", "Hashing destroys prefix information, so you would scan every word on each key press."],
-      ["Why could a one-letter prefix be slow, and how do you fix it?", "Its subtree is huge. Store the top few suggestions at each node, and pay for it on updates."],
-      ["Why can tries use so much memory?", "A node per character, each with child pointers that are mostly empty. Merging single-child chains helps."],
-      ["Would a sorted array work? Why or why not?", "Yes if the words rarely change. Binary search finds the first match and matches are adjacent. Inserts cost O(n)."],
+      ["Why is the root a good name for the group?", "Every item in the tree leads to it, and each tree has exactly one."],
+      ["Why does joining two groups only change one parent?", "Once one root points to the other, everything below it follows automatically."],
+      ["Why can find become slow?", "Without care the tree can turn into one long chain."],
+    ],
+    ref: "ADM p. 250 to 253, 458",
+  },
+  {
+    id: "uf-fast", pool: "ds", topic: "Union-find", short: "Union-find", difficulty: 4,
+    ask: "What are union by size and path compression, and why do they make union-find so fast?",
+    listen: [
+      "Union by size: the smaller tree goes under the larger one's root.",
+      "Path compression: after a find, everything on the path points straight at the root.",
+      "Together each operation is almost constant on average.",
+    ],
+    cost: [["Neither", "O(n)"], ["Union by size only", "O(log n)"], ["Both, amortised", "almost O(1)"]],
+    why: [
+      ["Why does union by size keep trees short?", "An item only gets deeper when its group at least doubles, which happens at most log n times."],
+      ["Why is it safe to move nodes during path compression?", "Only the root matters, and every moved node keeps the same root."],
+      ["Why is it almost O(1), not exactly O(1)?", "The cost grows with the inverse Ackermann function, which is below 5 for any realistic size."],
+    ],
+    ref: "ADM p. 250 to 253, 458",
+  },
+  {
+    id: "heap-bst", pool: "ds", topic: "Heap", short: "Heap", difficulty: 2,
+    ask: "How is a heap different from a binary search tree?",
+    listen: [
+      "Min-heap: every parent is no larger than its children.",
+      "Search tree: smaller keys on the left, larger on the right.",
+      "A heap finds the minimum at once. A search tree can find any key.",
+    ],
+    cost: [["Heap, see the minimum", "O(1)"], ["Heap, search", "O(n)"], ["Balanced search tree, search", "O(log n)"], ["Insert, both", "O(log n)"]],
+    why: [
+      ["Why is the minimum always at the root of a min-heap?", "Every parent is no larger than its children, so nothing below the root can be smaller."],
+      ["Why is searching a heap slow?", "Left and right have no order between them, so you cannot skip a side."],
+      ["Why is a heap always balanced?", "It fills level by level with no gaps, so its height is always about log n."],
+    ],
+    ref: "ADM p. 116 to 123",
+  },
+  {
+    id: "heap-sort", pool: "ds", topic: "Heap", short: "Heap", difficulty: 3,
+    ask: "How does heapsort work?",
+    listen: [
+      "Build a heap from all the items.",
+      "Take out the smallest again and again, which gives sorted order.",
+      "Each removal repairs the heap in O(log n).",
+    ],
+    cost: [["Build the heap", "O(n)"], ["n removals", "O(n log n)"], ["Extra space, in place", "O(1)"]],
+    why: [
+      ["Why does removing the minimum repeatedly sort the items?", "Each time you get the smallest one left, so they come out in order."],
+      ["Why is each removal O(log n)?", "The item moved to the root sinks at most one level at a time, and there are about log n levels."],
+      ["Why is the worst case still O(n log n)?", "The heap is always balanced, so no input makes a removal slower."],
+    ],
+    ref: "ADM p. 116 to 123",
+  },
+  {
+    id: "heap-build", pool: "ds", topic: "Heap", short: "Heap", difficulty: 4,
+    ask: "How do you turn an unsorted array into a heap, and why is that only O(n)?",
+    listen: [
+      "Start from the last parent and work back to the root.",
+      "Let each one sink until it is no larger than its children.",
+      "Most nodes are near the bottom, so most barely move.",
+    ],
+    cost: [["Build by sinking", "O(n)"], ["Build by n inserts", "O(n log n)"], ["One sink", "O(log n)"]],
+    why: [
+      ["Why work from the bottom up?", "When a node sinks, both of its subtrees are already heaps."],
+      ["Why can you skip the leaves?", "They have no children, so each is already a heap of one."],
+      ["Why does inserting one by one cost more?", "Each new item may climb all the way up, and half of the items start at the deepest level."],
+    ],
+    ref: "ADM p. 116 to 123",
+  },
+  {
+    id: "bst-shape", pool: "ds", topic: "Binary search tree", short: "BST", difficulty: 2,
+    ask: "Why can a binary search tree be fast or slow, depending on its shape?",
+    listen: [
+      "Search follows one path down, so the cost is the height.",
+      "A balanced tree has a height of about log n.",
+      "If keys arrive in sorted order it becomes a chain of height n.",
+    ],
+    cost: [["Search, balanced", "O(log n)"], ["Search, chain", "O(n)"], ["Search, height h", "O(h)"]],
+    why: [
+      ["Why is the height about log n when balanced?", "Each level holds twice as many nodes as the one above."],
+      ["Why does each comparison rule out a whole side?", "Everything on the left is smaller and everything on the right is larger."],
+      ["Why does random order usually give a decent tree?", "Keys tend to land on both sides, so the expected height is O(log n)."],
+    ],
+    ref: "ADM p. 81 to 86",
+  },
+  {
+    id: "balanced-compare", pool: "ds", topic: "Balanced tree", short: "Balanced", difficulty: 3,
+    ask: "Why do balanced trees exist, and how do AVL and red-black trees differ?",
+    listen: [
+      "A plain search tree can become a chain, so operations become O(n).",
+      "AVL is strict: the two sides of any node differ in height by at most one.",
+      "Red-black is looser: the longest path is at most twice the shortest.",
+    ],
+    cost: [["Search, both", "O(log n)"], ["Insert, both", "O(log n)"], ["Plain tree, worst", "O(n)"]],
+    why: [
+      ["Why is AVL slightly faster to search?", "Its rule is stricter, so the tree is shorter."],
+      ["Why can red-black be faster to update?", "A looser rule is broken less often, so it usually needs fewer rotations."],
+      ["Why do both still give O(log n)?", "Both rules keep the height within a constant multiple of log n."],
+    ],
+    ref: "ADM p. 86, 443",
+  },
+  {
+    id: "avl-cases", pool: "ds", topic: "Balanced tree", short: "AVL", difficulty: 5,
+    ask: "What are the four ways an AVL tree can become unbalanced, and how is each one fixed?",
+    listen: [
+      "Left-left: one right rotation. Right-right: one left rotation.",
+      "Left-right: rotate the child left, then the node right.",
+      "Right-left: rotate the child right, then the node left.",
+    ],
+    cost: [["One rotation", "O(1)"], ["Insert, with fixing", "O(log n)"], ["Rotations per insert", "at most 2"]],
+    why: [
+      ["Why do the zigzag cases need two rotations?", "The first turns the zigzag into a straight line, and the second fixes the straight line."],
+      ["Why is a rotation O(1)?", "It only changes a few pointers, however big the subtrees are."],
+      ["Why is fixing one place enough after an insert?", "It brings that subtree back to its old height, so nothing above notices."],
+    ],
+    ref: "ADM p. 86, 443",
+  },
+  {
+    id: "trie-hash", pool: "ds", topic: "Trie", short: "Trie", difficulty: 3,
+    ask: "How is a trie different from a hash table for storing words?",
+    listen: [
+      "A trie stores words letter by letter along a path.",
+      "A hash table turns the whole word into one slot.",
+      "A trie keeps words with the same start together. A hash table scatters them.",
+    ],
+    cost: [["Trie, find a word of length L", "O(L)"], ["Hash table, find a word, expected", "O(L)"], ["Trie, check a prefix", "O(P)"]],
+    why: [
+      ["Why is a hash lookup also O(L)?", "It has to read every letter to work out the hash."],
+      ["Why does a hash table lose prefixes?", "Two words that start the same can hash to completely different slots."],
+      ["Why does a trie have no collisions?", "Each word has its own path, decided by its letters."],
+    ],
+    ref: "ADM p. 448",
+  },
+  {
+    id: "trie-space", pool: "ds", topic: "Trie", short: "Trie", difficulty: 3,
+    ask: "What decides how much memory a trie uses?",
+    listen: [
+      "How many letters there are in total, and how many are shared.",
+      "Words that start the same share nodes.",
+      "Each node may also keep room for every possible next letter.",
+    ],
+    cost: [["Nodes, worst", "O(total letters)"], ["Nodes on one word's path", "O(L)"], ["Search", "O(L)"]],
+    why: [
+      ["Why do shared starts save space?", "The shared letters are stored once, whatever number of words use them."],
+      ["Why can a trie still waste a lot?", "Most nodes only have one or two children, but may reserve space for the whole alphabet."],
+      ["Why does adding a word that is a prefix of another need no new nodes?", "Its path is already there. Only the end mark is added."],
     ],
     ref: "ADM p. 448",
   },

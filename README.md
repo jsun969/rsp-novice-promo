@@ -7,10 +7,10 @@ A tool for RSP mentors running Novice promotion interviews. Tick off the require
 ## Features
 
 - **Checklist** of the required Novice tasks, with a "Finish all" box for each part.
-- **Random question sets** of 12 questions, planned at about 51 minutes, with a timer that tracks the 40 minute minimum.
-- **Equal difficulty:** every new set averages 2 out of 3. Changing a question shows how the average moves, and you can undo it.
-- **Answers included:** what to listen for, big O times, and a chain of "why" follow-ups to mark as got it or missed.
-- **Marks from 1 to 10** and notes for each question.
+- **Random question sets** of 12 questions, with a timer.
+- **Equal difficulty:** questions are rated from 1 to 5, and every new set averages 3. Changing a question shows how the average moves, and you can undo it.
+- **Answers included:** what to listen for, big O times, and a chain of "why" follow-ups. Mark each question, follow-up and big O as got it, got it with a hint, partly, or missed.
+- **Marks from 1 to 10** and notes for each question, with a suggested mark worked out from what they got and missed. Hints and partly count for half.
 - **Hide answers** for when you share your screen.
 - **Export to JSON**, then reset for the next student.
 
@@ -48,7 +48,7 @@ Built with [SolidJS](https://www.solidjs.com), TypeScript and [Vite](https://vit
 | --- | --- |
 | Questions, answers and difficulty ratings | `src/data/questions/` |
 | Checklist | `src/data/checklist.ts` |
-| Question mix, minutes and the 40 minute minimum | `src/data/pools.ts` |
+| Question mix | `src/data/pools.ts` |
 | Target difficulty | `src/data/difficulty.ts` |
 | Link preview image | `design/og-image.html`, then save a 1200 x 630 screenshot as `public/og.png` |
 

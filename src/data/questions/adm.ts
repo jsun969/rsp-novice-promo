@@ -2,7 +2,7 @@ import type { Question } from "../types";
 
 export const adm: Question[] = [
   {
-    id: "hash-collide", pool: "adm", topic: "Hashing", short: "Hashing", difficulty: "easy",
+    id: "hash-collide", pool: "adm", topic: "Hashing", short: "Hashing", difficulty: 2,
     ask: "How does a hash table work, and what happens when two keys land in the same slot?",
     listen: [
       "A hash function turns the key into a number, and mod table size gives the slot.",
@@ -19,8 +19,8 @@ export const adm: Question[] = [
     ref: "ADM p. 93 to 95",
   },
   {
-    id: "hash-design", pool: "adm", topic: "Hashing", short: "Hashing", difficulty: "medium",
-    ask: "How would you turn a string into a slot number? What makes a hash function good or bad?",
+    id: "hash-design", pool: "adm", topic: "Hashing", short: "Hashing", difficulty: 3,
+    ask: "How can a hash function turn a word into a slot number? What makes one good or bad?",
     listen: [
       "Treat the letters as digits in some base, then take mod table size.",
       "Good: same input gives the same output, spreads keys evenly, quick to compute.",
@@ -30,14 +30,14 @@ export const adm: Question[] = [
     why: [
       ["Why not just add up the letter values?", "Order is lost, so every anagram collides. Short strings also crowd into a small range."],
       ["Why is the table size often a prime?", "Keys with a pattern can share a factor with the size and pile into few slots. A prime avoids most of that."],
-      ["Why must equal objects have equal hashes?", "Otherwise a lookup goes to a different slot and never finds the stored key."],
+      ["Why must the same key always give the same hash?", "Otherwise a lookup goes to a different slot and never finds the stored key."],
       ["Why is changing a key after inserting it dangerous?", "Its hash changes but it stays in the old slot, so it cannot be found."],
     ],
     ref: "ADM p. 93 to 95",
   },
   {
-    id: "memo-fib", pool: "adm", topic: "Memoization", short: "Memo", difficulty: "easy",
-    ask: "What is memoization? Use Fibonacci to show me what it changes.",
+    id: "memo-fib", pool: "adm", topic: "Memoization", short: "Memo", difficulty: 2,
+    ask: "What is memoization? Use Fibonacci to explain what it saves.",
     listen: [
       "Store each result the first time, and check the store before computing.",
       "Plain recursion solves the same values over and over.",
@@ -53,7 +53,7 @@ export const adm: Question[] = [
     ref: "ADM p. 308 to 312",
   },
   {
-    id: "cycle-undirected", pool: "adm", topic: "Graph cycles", short: "Cycles", difficulty: "medium",
+    id: "cycle-undirected", pool: "adm", topic: "Graph cycles", short: "Cycles", difficulty: 2,
     ask: "How do you tell whether an undirected graph has a cycle?",
     listen: [
       "DFS, remembering the parent of each vertex.",
@@ -70,7 +70,7 @@ export const adm: Question[] = [
     ref: "ADM p. 224 to 225",
   },
   {
-    id: "cycle-directed", pool: "adm", topic: "Graph cycles", short: "Cycles", difficulty: "medium",
+    id: "cycle-directed", pool: "adm", topic: "Graph cycles", short: "Cycles", difficulty: 4,
     ask: "How do you find a cycle in a directed graph? Is a visited set enough?",
     listen: [
       "DFS with three states: not seen, in progress, finished.",
@@ -87,8 +87,8 @@ export const adm: Question[] = [
     ref: "ADM p. 224, 230 to 232",
   },
   {
-    id: "backtrack-core", pool: "adm", topic: "Backtracking", short: "Backtrack", difficulty: "medium",
-    ask: "Explain backtracking by generating every permutation of 1, 2, 3.",
+    id: "backtrack-core", pool: "adm", topic: "Backtracking", short: "Backtrack", difficulty: 3,
+    ask: "Explain backtracking using the permutations of 1, 2, 3. The first two or three are enough.",
     listen: [
       "Build a partial answer one choice at a time.",
       "Choose, recurse, then undo the choice and try the next.",
@@ -97,69 +97,35 @@ export const adm: Question[] = [
     cost: [["All permutations", "O(n × n!)"], ["All subsets", "O(n × 2ⁿ)"], ["Extra space", "O(n)"]],
     why: [
       ["Why do you have to undo the choice?", "All branches share one partial answer. Without undoing it, the next branch starts from the wrong state."],
-      ["Why copy the answer when you record it?", "The same list keeps changing. Storing a reference leaves you with the same, final state every time."],
+      ["Why does recursion fit this so well?", "After each choice, what is left is the same problem, only smaller."],
       ["Why n times n factorial, not just n factorial?", "There are n! results and writing each one takes n steps."],
       ["Why does pruning matter if the worst case stays exponential?", "Cutting a branch early removes its whole subtree, so real inputs can go from impossible to quick."],
     ],
     ref: "ADM p. 281 to 289",
   },
   {
-    id: "backtrack-queens", pool: "adm", topic: "Backtracking", short: "Backtrack", difficulty: "hard",
-    ask: "How would you place 8 queens on a chessboard so none attack each other? Explain the technique.",
-    listen: [
-      "Backtracking: one queen per row, try each column.",
-      "Skip columns and diagonals already under attack.",
-      "No column works: go back, move the previous queen, continue.",
-    ],
-    cost: [["Upper bound", "O(n!)"], ["Conflict check with sets", "O(1)"], ["Extra space", "O(n)"]],
-    why: [
-      ["Why go row by row, not square by square?", "Each row must hold exactly one queen, so this rules out a huge number of boards before starting."],
-      ["How do you check diagonals in O(1), and why does it work?", "Row minus column is constant on one diagonal direction, row plus column on the other. Keep both in sets."],
-      ["Why check as you place, not once all 8 are down?", "An early conflict rules out every board that contains it, so the whole branch is skipped."],
-      ["Why depth-first and not breadth-first?", "Depth-first stores one partial board. Breadth-first would store every partial board on a level."],
-    ],
-    ref: "ADM p. 281 to 289",
-  },
-  {
-    id: "topo-core", pool: "adm", topic: "Topological sort", short: "Topo sort", difficulty: "medium",
-    ask: "Some courses need others first. How do you find an order to take them all?",
-    listen: [
-      "Courses are vertices, prerequisites are directed edges. This is a topological sort.",
-      "DFS: push each vertex when it finishes, then read the stack from the top.",
-      "Or Kahn's: repeatedly take a vertex with no incoming edges and remove its edges.",
-    ],
-    cost: [["Time", "O(V + E)"], ["Space", "O(V)"]],
-    why: [
-      ["Why does it only work without cycles?", "On a cycle every course needs another one first, so none of them can go first."],
-      ["Why does reversing the DFS finish order work?", "A vertex finishes only after everything it points to has finished, so reversed it comes before all of them."],
-      ["Why not use the order DFS first visits them?", "A to B, A to C, C to B. DFS may visit A, B, C, but C has to come before B."],
-      ["Why can there be more than one answer?", "Two courses with no path between them can go in either order."],
-    ],
-    ref: "ADM p. 231 to 232",
-  },
-  {
-    id: "dc-binary", pool: "adm", topic: "Divide and conquer", short: "Divide", difficulty: "easy",
+    id: "dc-binary", pool: "adm", topic: "Divide and conquer", short: "Divide", difficulty: 2,
     ask: "What is divide and conquer? Explain it using binary search, then merge sort.",
     listen: [
       "Split into smaller versions of the same problem, solve them, combine the answers.",
       "Binary search keeps one half and has nothing to combine.",
       "Merge sort keeps both halves and combines them in O(n).",
     ],
-    cost: [["Binary search", "O(log n)"], ["Merge sort", "O(n log n)"], ["Binary search, iterative space", "O(1)"]],
+    cost: [["Binary search", "O(log n)"], ["Merge sort", "O(n log n)"], ["Checking every item", "O(n)"]],
     why: [
       ["Why must the array be sorted for binary search?", "Comparing with the middle only rules out a half if everything in that half is on the same side of it."],
       ["Why log n steps?", "Each step halves what is left, and n halves down to 1 in log n steps."],
-      ["Why write low + (high - low) / 2?", "low + high can overflow a fixed-size integer. This form cannot."],
-      ["Why mid + 1 and mid - 1, not just mid?", "Mid has been checked. Keeping it in range can leave the range unchanged and loop forever."],
+      ["Why does merge sort need a combine step when binary search does not?", "Merge sort works on both halves, so two sorted halves have to become one. Binary search throws one half away."],
+      ["Roughly how many steps for a million items, and why?", "About 20 for binary search, because halving a million 20 times gets you down to 1."],
     ],
     ref: "ADM p. 147 to 155",
   },
   {
-    id: "dc-recurrence", pool: "adm", topic: "Divide and conquer", short: "Divide", difficulty: "hard",
+    id: "dc-recurrence", pool: "adm", topic: "Divide and conquer", short: "Divide", difficulty: 5,
     ask: "A divide and conquer algorithm makes two calls on half the input, plus O(n) work to combine. What is its big O, and how do you know?",
     listen: [
       "T(n) = 2T(n/2) + O(n), which is O(n log n). Merge sort is an example.",
-      "Draws or describes the recursion tree: log n levels, n work on each.",
+      "Describes the recursion tree: log n levels, n work on each.",
       "Can change the combine step and work out the new answer.",
     ],
     cost: [["2T(n/2) + O(n)", "O(n log n)"], ["2T(n/2) + O(1)", "O(n)"], ["2T(n/2) + O(n²)", "O(n²)"], ["T(n/2) + O(1)", "O(log n)"]],
@@ -170,5 +136,165 @@ export const adm: Question[] = [
       ["Why would caching not speed this up?", "The two halves do not overlap, so no subproblem repeats. When they do repeat, it is dynamic programming."],
     ],
     ref: "ADM p. 153 to 155",
+  },
+  {
+    id: "hash-two-ways", pool: "adm", topic: "Hashing", short: "Hashing", difficulty: 3,
+    ask: "What are the two main ways a hash table deals with collisions, and how do they differ?",
+    listen: [
+      "Chaining: each slot keeps a list of everything that landed there.",
+      "Open addressing: look for another free slot in the table.",
+      "Chaining needs extra space for lists. Open addressing keeps everything in the table.",
+    ],
+    cost: [["Search, expected", "O(1)"], ["Search, worst", "O(n)"], ["Chaining, space", "O(n + m)"]],
+    why: [
+      ["Why can open addressing never hold more items than slots?", "Every item needs its own slot in the table."],
+      ["Why does open addressing slow down so much when nearly full?", "Filled slots form long runs, and you have to walk through them to find a gap."],
+      ["Why is the worst case O(n) for both?", "Every key could land in the same place, so you end up checking all of them."],
+    ],
+    ref: "ADM p. 93 to 95",
+  },
+  {
+    id: "hash-load", pool: "adm", topic: "Hashing", short: "Hashing", difficulty: 3,
+    ask: "What is the load factor of a hash table, and why does it matter?",
+    listen: [
+      "The number of items divided by the number of slots.",
+      "The higher it is, the more collisions.",
+      "When it gets too high, the table grows and every item is placed again.",
+    ],
+    cost: [["Search, expected", "O(1 + n/m)"], ["Grow the table", "O(n)"], ["Insert, amortised", "O(1)"]],
+    why: [
+      ["Why must every item be placed again after growing?", "The slot depends on the table size, so it changes when the size does."],
+      ["Why is insert still O(1) amortised?", "Same reason as a vector. Growing is rare if the size doubles each time."],
+      ["Why not keep the table almost empty?", "It would be fast but waste a lot of memory."],
+    ],
+    ref: "ADM p. 93 to 95",
+  },
+  {
+    id: "memo-help", pool: "adm", topic: "Memoization", short: "Memo", difficulty: 3,
+    ask: "What kind of recursion does memoization speed up, and what kind does it not help?",
+    listen: [
+      "It helps when the same inputs come up again and again, as in Fibonacci.",
+      "It does nothing when every call is different, as in merge sort.",
+      "It trades memory for time.",
+    ],
+    cost: [["Fibonacci, plain", "about O(1.6ⁿ)"], ["Fibonacci, memoized", "O(n)"], ["Merge sort, either way", "O(n log n)"]],
+    why: [
+      ["How do you work out the time after memoizing?", "Count the different inputs and multiply by the work for each one."],
+      ["Why must the function always give the same answer for the same input?", "Otherwise the remembered answer could be wrong."],
+      ["How is this related to dynamic programming?", "It is the top-down form of it."],
+    ],
+    ref: "ADM p. 308 to 312",
+  },
+  {
+    id: "cycle-compare", pool: "adm", topic: "Graph cycles", short: "Cycles", difficulty: 4,
+    ask: "Why is finding a cycle different in a directed graph and an undirected graph?",
+    listen: [
+      "Undirected: reaching a visited vertex that is not your parent means a cycle.",
+      "Directed: it only counts if that vertex is still on the current path.",
+      "So directed graphs need to know what is in progress and what is finished.",
+    ],
+    cost: [["Both, time", "O(V + E)"], ["Both, space", "O(V)"]],
+    why: [
+      ["Why is a visited vertex not enough in a directed graph?", "Two paths can lead to the same vertex without any way back. That is not a loop."],
+      ["Why do you ignore the parent in an undirected graph?", "It is the edge you just came along, seen from the other end."],
+      ["Why does one DFS per component still add up to O(V + E)?", "Vertices are never visited twice, so all the searches together cover the graph once."],
+    ],
+    ref: "ADM p. 224, 230 to 232",
+  },
+  {
+    id: "backtrack-dfs", pool: "adm", topic: "Backtracking", short: "Backtrack", difficulty: 3,
+    ask: "How is backtracking related to depth-first search?",
+    listen: [
+      "Backtracking is a depth-first search over partial answers.",
+      "Each choice goes one level deeper. Undoing it goes back up.",
+      "The tree is never stored. It is made as you go.",
+    ],
+    cost: [["Visit all subsets", "O(2ⁿ) leaves"], ["Visit all permutations", "O(n!) leaves"], ["Depth", "O(n)"]],
+    why: [
+      ["Why depth-first and not breadth-first?", "Depth-first only remembers one path. Breadth-first would hold a whole level, which can be huge."],
+      ["Why is it usually exponential?", "Each choice multiplies the number of partial answers."],
+      ["Why is there no need for a visited set?", "Each partial answer is reached in only one way, so the tree has no loops."],
+    ],
+    ref: "ADM p. 281 to 289",
+  },
+  {
+    id: "backtrack-prune", pool: "adm", topic: "Backtracking", short: "Backtrack", difficulty: 2,
+    ask: "What does pruning mean in backtracking, and why does it help?",
+    listen: [
+      "Stop as soon as a partial answer cannot lead to a full one.",
+      "Everything below that point is skipped.",
+      "The earlier you stop, the more you skip.",
+    ],
+    cost: [["Subsets, no pruning", "O(n × 2ⁿ)"], ["Permutations, no pruning", "O(n × n!)"], ["Extra space", "O(n)"]],
+    why: [
+      ["Why does stopping early skip so much?", "The number of answers below a point grows exponentially with the choices left."],
+      ["Why does the worst case often stay the same?", "Some inputs never break a rule early, so nothing gets skipped."],
+      ["Why must you be sure before you prune?", "If that branch had a valid answer, you would lose it."],
+    ],
+    ref: "ADM p. 281 to 289",
+  },
+  {
+    id: "topo-what", pool: "adm", topic: "Topological sort", short: "Topo sort", difficulty: 3,
+    ask: "What is a topological sort, and how can depth-first search find one?",
+    listen: [
+      "An order of the vertices where every edge points forwards.",
+      "Run DFS and note each vertex when it finishes.",
+      "Reverse that list.",
+    ],
+    cost: [["Time", "O(V + E)"], ["Space", "O(V)"]],
+    why: [
+      ["Why does reversing the finish order work?", "A vertex finishes only after everything it points to, so reversed it comes before all of them."],
+      ["Why not use the order DFS first reaches them?", "A to B, A to C, C to B. DFS may visit A, B, C, but C has to come before B."],
+      ["Why can there be more than one valid order?", "Two vertices with no path between them can go either way round."],
+    ],
+    ref: "ADM p. 231 to 232",
+  },
+  {
+    id: "topo-kahn", pool: "adm", topic: "Topological sort", short: "Topo sort", difficulty: 3,
+    ask: "Explain how to build a topological order by repeatedly removing vertices with no incoming edges.",
+    listen: [
+      "Count the incoming edges of every vertex.",
+      "Take any vertex with none, add it to the order and remove its edges.",
+      "Repeat. If you get stuck with vertices left, there is a cycle.",
+    ],
+    cost: [["Time", "O(V + E)"], ["Space", "O(V)"]],
+    why: [
+      ["Why is a vertex with no incoming edges safe to take?", "Nothing left has to come before it."],
+      ["Why must there always be one if there is no cycle?", "Walk backwards along incoming edges. Without a cycle you never repeat, so you must reach a start."],
+      ["Why is it O(V + E)?", "Each vertex is taken once and each edge is removed once."],
+    ],
+    ref: "ADM p. 231 to 232",
+  },
+  {
+    id: "topo-cycle", pool: "adm", topic: "Topological sort", short: "Topo sort", difficulty: 2,
+    ask: "Why does a topological sort only work on a directed graph with no cycles?",
+    listen: [
+      "Every edge says one vertex must come before another.",
+      "On a cycle each vertex has to come before itself, which is impossible.",
+      "Without direction, an edge does not say which comes first.",
+    ],
+    cost: [["Sort, or find there is a cycle", "O(V + E)"], ["Space", "O(V)"]],
+    why: [
+      ["Does every directed graph without cycles have one?", "Yes. There is always a vertex with no incoming edges, so take it and repeat on what is left."],
+      ["How would DFS notice the cycle?", "It reaches a vertex that is still in progress."],
+      ["What does the order look like if the graph has no edges?", "Any order works, because nothing has to come first."],
+    ],
+    ref: "ADM p. 231 to 232",
+  },
+  {
+    id: "dc-dp", pool: "adm", topic: "Divide and conquer", short: "Divide", difficulty: 4,
+    ask: "How is divide and conquer different from dynamic programming?",
+    listen: [
+      "Both break a problem into smaller ones.",
+      "Divide and conquer: the smaller ones are separate.",
+      "Dynamic programming: the same smaller ones come up again, so answers are stored.",
+    ],
+    cost: [["Merge sort", "O(n log n)"], ["Fibonacci, no storing", "exponential"], ["Fibonacci, with storing", "O(n)"]],
+    why: [
+      ["Why does merge sort gain nothing from storing answers?", "Each half is a different part of the array, so no answer is used twice."],
+      ["Why does Fibonacci gain so much?", "Both of its calls need almost the same smaller values."],
+      ["Why does halving matter so much in divide and conquer?", "It gives only log n levels. Taking off one item at a time would give n."],
+    ],
+    ref: "ADM p. 147 to 155, 308 to 312",
   },
 ];
