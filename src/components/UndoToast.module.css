@@ -1,0 +1,22 @@
+/* Toasts share one grid cell, so a new one slides over the one leaving. */
+.corner { position: fixed; z-index: 2; right: 0; bottom: 0; display: grid; justify-items: end; padding: 24px; overflow: hidden; pointer-events: none; }
+.toast {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 12px 14px 20px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--sheet);
+  box-shadow: 0 0 0 1.5px #6c7da3, 0 8px 20px rgb(20 33 61 / .35);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.toast small { display: block; font-size: 14px; font-weight: 450; color: #c9d4e6; }
+/* Time left to undo. */
+.countdown { position: absolute; inset: auto 0 0; height: 4px; background: #8fa3cc; transform: scaleX(0); transform-origin: left; animation: countdown linear; }
+@keyframes countdown { from { transform: scaleX(1); } }

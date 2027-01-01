@@ -1,0 +1,5 @@
+.difficulty { display: inline-flex; align-items: center; gap: 5px; padding: 2px 11px 2px 7px; border-radius: 99px; background: var(--sheet); font-size: 14px; font-weight: 650; }
+.difficulty svg { stroke-width: 3; }
+.difficulty[data-level=easy] { color: var(--got); }
+.difficulty[data-level=medium] { color: #8a4b00; }
+.difficulty[data-level=hard] { color: var(--missed); }

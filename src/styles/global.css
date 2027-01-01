@@ -1,0 +1,44 @@
+/* One rule runs the page: yellow is what you say out loud.
+   One typeface, three voices: casual for speech, linear for reading, mono for code and numbers. */
+@font-face {
+  font-family: "Recursive";
+  src: url("../assets/fonts/recursive.woff2") format("woff2");
+  font-weight: 300 1000;
+  font-display: swap;
+}
+
+:root {
+  --ground: #dfe5ea;
+  --sheet: #f8fafb;
+  --ink: #14213d;
+  --mute: #4a586b;
+  --line: #b5c1cc;
+  --cue: #ffd02e;
+  --got: #0e7560;
+  --missed: #bd2c47;
+  --speech: "CASL" 1, "MONO" 0;
+  --mono: "CASL" 0, "MONO" 1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { color-scheme: light; scrollbar-gutter: stable; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.5 "Recursive", system-ui, sans-serif;
+  font-variation-settings: "CASL" 0, "MONO" 0;
+}
+button, input, textarea { font: inherit; font-variation-settings: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+button:disabled { cursor: default; }
+ul, ol { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid #2f6bff; outline-offset: 2px; }
+
+.lucide { flex: none; width: 18px; height: 18px; stroke-width: 2.25; }
+
+.page { max-width: 1060px; margin: 0 auto; padding: 26px 24px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

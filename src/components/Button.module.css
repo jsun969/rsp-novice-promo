@@ -1,0 +1,20 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color .15s, transform .15s;
+}
+.button:active:enabled { transform: scale(.96); }
+.button:disabled { opacity: .35; }
+.outline:hover:enabled { background: color-mix(in srgb, currentColor 12%, transparent); }
+.solid { border-color: var(--ink); background: var(--ink); color: var(--sheet); }
+.solid:hover { background: #24355c; }
+.danger { border-color: var(--missed); background: var(--missed); color: #fff; }
+.danger:hover { background: #9d2139; }

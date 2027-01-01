@@ -1,0 +1,58 @@
+.chain { margin-top: 34px; }
+.chain > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: start; padding: 0 0 26px 46px; }
+
+/* Node */
+.chain > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ground) center / 0 0 no-repeat;
+  transition: background-color .2s, border-color .2s, background-size .28s cubic-bezier(.3, 1.6, .6, 1);
+}
+.chain > li[data-verdict]::before { background-size: 16px 16px; }
+.chain > li[data-verdict=got]::before { border-color: var(--got); background-color: var(--got); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.3 3.3L13 4.8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.chain > li[data-verdict=missed]::before { border-color: var(--missed); background-color: var(--missed); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* Pointer to the next node */
+.chain > li:not(.nil)::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 33px;
+  bottom: 3px;
+  width: 12px;
+  background: var(--ink);
+  clip-path: polygon(40% 0, 60% 0, 60% calc(100% - 9px), 100% calc(100% - 9px), 50% 100%, 0 calc(100% - 9px), 40% calc(100% - 9px));
+}
+
+.chain h3 { max-width: 40em; font-size: 19px; font-weight: 650; line-height: 1.6; font-variation-settings: var(--speech); }
+.chain h3 span {
+  margin-left: -7px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: linear-gradient(var(--cue), var(--cue)) right / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size .35s ease-out;
+}
+/* Asked and judged, so the highlighter wipes away: it is no longer the next thing to say. */
+.chain li[data-verdict] h3 span { background-size: 0 100%; }
+.chain p { animation: fade .3s; max-width: 66ch; margin-top: 5px; }
+
+.judge { display: flex; gap: 6px; }
+.judge svg { width: 15px; height: 15px; stroke-width: 3; }
+.judge button:active { transform: scale(.94); }
+.judge button { display: flex; align-items: center; gap: 5px; transition: background-color .15s, border-color .15s, color .15s, transform .15s; min-height: 32px; padding: 3px 11px; border: 1.5px solid var(--ink); border-radius: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.judge button:hover { background: rgb(20 33 61 / .1); }
+.judge [data-value=got][aria-pressed=true] { border-color: var(--got); background: var(--got); color: #fff; }
+.judge [data-value=missed][aria-pressed=true] { border-color: var(--missed); background: var(--missed); color: #fff; }
+
+.chain > .nil { padding-bottom: 0; line-height: 30px; font-weight: 700; font-variation-settings: var(--mono); }
+.chain > .nil::before { border-radius: 5px; background: linear-gradient(to top right, transparent 46%, var(--ink) 46% 54%, transparent 54%); }
+
+@keyframes fade { from { opacity: 0; } }

@@ -1,0 +1,14 @@
+.guide { animation: fade .3s; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 44px; align-items: start; margin-top: 22px; }
+.guide ul { display: grid; gap: 8px; max-width: 62ch; }
+.guide li { position: relative; padding-left: 20px; }
+.guide li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--ink); }
+.guide table { border-collapse: collapse; font-size: 15px; }
+.guide th { padding: 5px 22px 5px 0; font-weight: 400; text-align: left; }
+.guide td { font-weight: 650; font-variation-settings: var(--mono); }
+.guide tr + tr > * { border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .guide { grid-template-columns: minmax(0, 1fr); }
+}
+
+@keyframes fade { from { opacity: 0; } }

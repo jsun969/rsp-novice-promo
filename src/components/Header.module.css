@@ -1,0 +1,23 @@
+.header { background: var(--ink); color: var(--sheet); }
+.inner { max-width: 1060px; margin: 0 auto; padding: 18px 24px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.inner h1 { flex-basis: 100%; font-size: 15px; font-weight: 500; line-height: 1; color: #b9c6dc; }
+
+.name {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 2px solid #4b5c82;
+  background: none;
+  font-size: 30px;
+  font-weight: 750;
+}
+.name::placeholder { color: #8d9cba; opacity: 1; }
+.name:focus { outline: 0; border-color: var(--sheet); }
+
+.tabs { flex-basis: 100%; display: flex; gap: 4px; }
+.tabs button { display: flex; align-items: center; gap: 8px; transition: background-color .2s, color .2s; padding: 9px 18px; border-radius: 10px 10px 0 0; font-weight: 600; color: #c9d4e6; }
+.tabs button:hover { background: rgb(255 255 255 / .12); }
+.tabs button[aria-current] { background: var(--ground); color: var(--ink); }
+.tabs span:empty { display: none; }
+.tabs span { font-weight: 400; font-variation-settings: var(--mono); }

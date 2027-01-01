@@ -1,0 +1,15 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: -26px -24px 0;
+  padding: 16px 24px 0;
+  background: var(--ground);
+  box-shadow: 0 10px 14px -12px rgb(20 33 61 / .4);
+}
+.questions { animation: rise .35s cubic-bezier(.2, .8, .3, 1); }
+.questions > * { padding: 32px 0 40px; scroll-margin-top: 142px; }
+.questions > * + * { border-top: 2px solid var(--ink); }
+.add { margin-bottom: 64px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
