@@ -1,0 +1,57 @@
+![Novice promotion interview](public/og.png)
+
+# Novice promotion interview
+
+A tool for RSP mentors running Novice promotion interviews. Tick off the required tasks, ask a balanced set of questions with the answers in front of you, and mark as you go.
+
+## Features
+
+- **Checklist** of the required Novice tasks, with a "Finish all" box for each part.
+- **Random question sets** of 12 questions, planned at about 51 minutes, with a timer that tracks the 40 minute minimum.
+- **Equal difficulty:** every new set averages 2 out of 3. Changing a question shows how the average moves, and you can undo it.
+- **Answers included:** what to listen for, big O times, and a chain of "why" follow-ups to mark as got it or missed.
+- **Marks from 1 to 10** and notes for each question.
+- **Hide answers** for when you share your screen.
+- **Export to JSON**, then reset for the next student.
+
+Everything is saved in your browser's local storage. Nothing is sent to a server.
+
+## Run an interview
+
+1. Enter the student's name and go through the checklist.
+2. Open the Interview tab and start the timer.
+3. Read out the yellow text. Yellow always means "say this out loud".
+4. Mark each question, then export the JSON.
+5. Reset before the next student.
+
+## Development
+
+Needs Node.js 22.12 or later and [pnpm](https://pnpm.io).
+
+```sh
+pnpm install
+pnpm dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Starts the dev server |
+| `pnpm build` | Type-checks and builds to `dist/` |
+| `pnpm preview` | Serves the build |
+| `pnpm typecheck` | Type-checks only |
+
+Built with [SolidJS](https://www.solidjs.com), TypeScript and [Vite](https://vite.dev). Icons are from [Lucide](https://lucide.dev) and the typeface is [Recursive](https://www.recursive.design).
+
+## Customise
+
+| To change | Edit |
+| --- | --- |
+| Questions, answers and difficulty ratings | `src/data/questions/` |
+| Checklist | `src/data/checklist.ts` |
+| Question mix, minutes and the 40 minute minimum | `src/data/pools.ts` |
+| Target difficulty | `src/data/difficulty.ts` |
+| Link preview image | `design/og-image.html`, then save a 1200 x 630 screenshot as `public/og.png` |
+
+## Deploy
+
+Build with `pnpm build` and host `dist/` at the root of a domain or subdomain. Set `VITE_SITE_URL` to the site's full address, without a trailing slash, so link previews can load their image.
