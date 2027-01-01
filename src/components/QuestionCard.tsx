@@ -1,9 +1,10 @@
+import Eraser from "lucide-solid/icons/eraser";
 import Shuffle from "lucide-solid/icons/shuffle";
 import Trash from "lucide-solid/icons/trash";
 import { createEffect, on, Show } from "solid-js";
 import { getQuestion } from "../data/questions";
 import { DEAL, LEAVE, play, RISE } from "../lib/motion";
-import { changeQuestion, removeQuestion, state, verdictOf } from "../state/interview";
+import { changeQuestion, clearAnswer, isAnswered, removeQuestion, state, verdictOf } from "../state/interview";
 import type { Slot } from "../state/types";
 import { AnswerGuide } from "./AnswerGuide";
 import { Button } from "./Button";
@@ -24,8 +25,8 @@ export function QuestionCard(props: { slot: Slot; index: number }) {
   const remove = async () => {
     if (leaving) return;
     leaving = true;
-    await play(article, LEAVE, { duration: 200, easing: "ease-in", fill: "forwards" });
-    removeQuestion(props.index);
+    await removeQuestion(props.index, () => play(article, LEAVE, { duration: 200, easing: "ease-in", fill: "forwards" }));
+    leaving = false;
   };
 
   // Deal a new card when the question is swapped, then bring up what sits under it.
@@ -46,6 +47,7 @@ export function QuestionCard(props: { slot: Slot; index: number }) {
         <h2><PoolIcon pool={props.slot.pool} />{question().topic}</h2>
         <Difficulty level={question().difficulty} />
         <p>{question().ref}</p>
+        <Button disabled={!isAnswered(question().id)} onClick={() => clearAnswer(question().id)}><Eraser />Clear</Button>
         <Show when={props.slot.added}>
           <Button onClick={remove}><Trash />Remove</Button>
         </Show>

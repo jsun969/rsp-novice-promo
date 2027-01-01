@@ -1,7 +1,7 @@
 import Plus from "lucide-solid/icons/plus";
 import { createEffect, createSignal, For, on, onCleanup, onMount } from "solid-js";
 import { play, RISE, scrollToElement } from "../lib/motion";
-import { addQuestion, canAddQuestion, regenerate, state } from "../state/interview";
+import { addQuestion, balance, canAddQuestion, regenerate, state } from "../state/interview";
 import { Button } from "./Button";
 import styles from "./Interview.module.css";
 import { QuestionCard } from "./QuestionCard";
@@ -21,6 +21,13 @@ export function Interview() {
     setCurrent(atEnd ? cards.length - 1 : Math.max(0, index));
   };
   const jumpTo = (index: number) => scrollToElement(list.children[index]);
+  /** Keeps a question where it is on screen while the ones above it change height. */
+  const holdInPlace = (index: number, change: () => void) => {
+    const top = () => list.children[index].getBoundingClientRect().top;
+    const before = top();
+    change();
+    scrollBy({ top: top() - before, behavior: "instant" });
+  };
 
   onMount(() => {
     addEventListener("scroll", findCurrent, { passive: true });
@@ -32,8 +39,12 @@ export function Interview() {
     <>
       <div class={styles.bar}>
         <Toolbar
-          onRegenerate={() => {
-            regenerate();
+          onBalance={() => {
+            const asking = current();
+            balance(asking, (run) => holdInPlace(asking, run));
+          }}
+          onRegenerate={async () => {
+            if (!(await regenerate())) return;
             for (const card of list.children) void play(card, RISE, { duration: 360 });
             jumpTo(0);
           }}

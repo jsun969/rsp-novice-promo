@@ -2,30 +2,35 @@ import Download from "lucide-solid/icons/download";
 import ListChecks from "lucide-solid/icons/list-checks";
 import MessagesSquare from "lucide-solid/icons/messages-square";
 import RotateCcw from "lucide-solid/icons/rotate-ccw";
+import Upload from "lucide-solid/icons/upload";
 import type { JSX } from "solid-js";
 import { CHECKLIST } from "../data/checklist";
-import { averageMark, exportJson, reset, setName, setTab, state } from "../state/interview";
+import { exportJson, importJson, reset, setName, setTab, state } from "../state/interview";
 import type { Tab } from "../state/types";
 import { Button } from "./Button";
 import styles from "./Header.module.css";
-import { ResetDialog } from "./ResetDialog";
 
 const items = CHECKLIST.flatMap((section) => section.items);
 
 export function Header() {
   let nameInput!: HTMLInputElement;
-  let dialog!: HTMLDialogElement;
+  let filePicker!: HTMLInputElement;
 
   const checked = () => items.filter((item) => state.checks[item.id]).length;
-  const average = () => {
-    const mark = averageMark();
-    return mark === null ? "" : `your avg ${mark}`;
-  };
 
-  const startOver = () => {
-    reset();
+  const startOver = async () => {
+    if (!(await reset())) return;
     window.scrollTo({ top: 0 });
     nameInput.focus();
+  };
+
+  const importPicked = async () => {
+    const file = filePicker.files?.[0];
+    if (!file) return;
+    const done = await importJson(file);
+    // Otherwise choosing the same file again would not fire a change.
+    filePicker.value = "";
+    if (done) window.scrollTo({ top: 0 });
   };
 
   return (
@@ -42,19 +47,20 @@ export function Header() {
           autocomplete="off"
           maxLength={80}
         />
+        <input ref={filePicker} type="file" accept=".json,application/json" hidden onChange={importPicked} />
+        <Button onClick={() => filePicker.click()}><Upload />Import JSON</Button>
         <Button onClick={exportJson}><Download />Export JSON</Button>
-        <Button onClick={() => dialog.showModal()}><RotateCcw />Reset</Button>
+        <Button onClick={startOver}><RotateCcw />Reset</Button>
         <nav class={styles.tabs}>
           <TabButton tab="checklist" detail={`${checked()}/${items.length}`}><ListChecks />Checklist</TabButton>
-          <TabButton tab="interview" detail={average()}><MessagesSquare />Interview</TabButton>
+          <TabButton tab="interview"><MessagesSquare />Interview</TabButton>
         </nav>
       </div>
-      <ResetDialog ref={dialog} onConfirm={startOver} />
     </header>
   );
 }
 
-function TabButton(props: { tab: Tab; detail: string; children: JSX.Element }) {
+function TabButton(props: { tab: Tab; detail?: string; children: JSX.Element }) {
   const open = () => {
     setTab(props.tab);
     window.scrollTo({ top: 0 });

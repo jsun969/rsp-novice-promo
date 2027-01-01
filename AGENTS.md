@@ -27,10 +27,12 @@ SolidJS 1.9, TypeScript, Vite and CSS modules. Lucide for icons, `solid-transiti
 | `src/data/difficulty.ts` | The difficulty scale and `SET_DIFFICULTY`, the average every new set must hit |
 | `src/data/checklist.ts` | Checklist sections |
 | `src/lib/picker.ts` | Drawing, swapping and adding questions |
-| `src/lib/suggestMark.ts` | Suggested mark and overall percentage, with their weights |
+| `src/lib/suggestMark.ts` | Suggested mark for each question, with its weights |
 | `src/lib/report.ts` | The JSON export |
+| `src/lib/importReport.ts` | Reading an exported file back in |
 | `src/state/interview.ts` | The store and every action on it. Components never call `setState`. |
 | `src/state/storage.ts` | Loading and saving |
+| `src/state/confirm.ts` | `askConfirm`, the one dialog for anything that would lose data |
 | `src/components/` | One component per file, with its CSS module beside it |
 
 ## Questions
@@ -49,7 +51,9 @@ Students have written code only for the linked list, binary tree, graph, DFS and
 - State is saved in `localStorage` under `novice-promotion`. Older saves must still load, so new fields on `Answer` must be optional.
 - Verdicts are saved by position in `why` and `cost`. Reordering or removing entries moves saved marks onto the wrong row.
 - Question ids are saved too. Removing a question is safe: `repairSlots` swaps it out on load.
-- The slider mark belongs to the mentor. Calculated marks must never overwrite it.
+- Anything added to the export must be read back by `importReport.ts`. It finds questions by id, then by wording, because early exports have no ids.
+- Any action that would delete or replace something the mentor entered must go through `askConfirm` first. Actions that lose nothing must not ask.
+- The slider mark belongs to the mentor. Calculated marks must never overwrite it or count towards the overall mark.
 
 ## Style
 

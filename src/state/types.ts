@@ -35,7 +35,7 @@ export interface InterviewState {
   hush: boolean;
   checks: Record<string, boolean>;
   slots: Slot[];
-  /** By question id, so marks survive swapping a question out and back. */
+  /** By question id. */
   answers: Record<string, Answer>;
   /** Clock time banked in ms, plus the time since `since` while it runs. */
   elapsed: number;

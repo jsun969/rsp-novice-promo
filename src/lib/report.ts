@@ -2,26 +2,31 @@ import { CHECKLIST } from "../data/checklist";
 import { POOL_NAMES } from "../data/pools";
 import { getQuestion } from "../data/questions";
 import { averageDifficulty } from "./picker";
-import { suggestMark, suggestOverall } from "./suggestMark";
+import { suggestMark } from "./suggestMark";
 import type { InterviewState } from "../state/types";
 
-export function buildReport(state: InterviewState, elapsedMs: number, averageMark: number | null) {
+export function buildReport(
+  state: InterviewState,
+  elapsedMs: number,
+  overall: { average: number | null; percent: number | null },
+) {
   return {
     student: state.name.trim(),
     exportedAt: new Date().toISOString(),
     checklist: CHECKLIST.map((section) => ({
       section: section.title,
-      items: section.items.map((item) => ({ task: item.text, done: Boolean(state.checks[item.id]) })),
+      items: section.items.map((item) => ({ id: item.id, task: item.text, done: Boolean(state.checks[item.id]) })),
     })),
     interview: {
       minutes: Math.round(elapsedMs / 6000) / 10,
-      averageMark,
-      overallPercent: suggestOverall(state.slots.map((slot) => state.answers[slot.id])).percent,
+      averageMark: overall.average,
+      overallPercent: overall.percent,
       averageDifficulty: Math.round(averageDifficulty(state.slots) * 100) / 100,
       questions: state.slots.map((slot) => {
         const question = getQuestion(slot.id);
         const answer = state.answers[slot.id];
         return {
+          id: question.id,
           type: POOL_NAMES[slot.pool],
           topic: question.topic,
           difficulty: question.difficulty,

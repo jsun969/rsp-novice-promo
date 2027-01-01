@@ -2,7 +2,7 @@ import { createMemo } from "solid-js";
 import { overallMark, state } from "../state/interview";
 import { Stat } from "./Stat";
 
-/** The calculated mark for the whole interview so far. */
+/** The mentor's own marks so far, as one percentage. */
 export function OverallMark() {
   const overall = createMemo(overallMark);
   return (
@@ -10,7 +10,7 @@ export function OverallMark() {
       title="Overall mark"
       value={overall().percent?.toString() ?? "-"}
       unit="%"
-      note={`${overall().judged} of ${state.slots.length} questions`}
+      note={`${overall().marked} of ${state.slots.length} questions`}
     />
   );
 }

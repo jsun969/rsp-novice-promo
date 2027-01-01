@@ -4,12 +4,13 @@ import type { Part, Verdict } from "../state/types";
 import styles from "./Judge.module.css";
 import { VerdictIcon } from "./VerdictIcon";
 
+/** Worst to best, left to right, the same direction as the mark slider. */
 const VERDICTS: { value: Verdict; label: string }[] = [
-  { value: "got", label: "Got it" },
-  { value: "hint", label: "Got it with a hint" },
-  { value: "partly", label: "Partly" },
-  { value: "partly-hint", label: "Partly with a hint" },
   { value: "missed", label: "Missed" },
+  { value: "partly-hint", label: "Partly with a hint" },
+  { value: "partly", label: "Partly" },
+  { value: "hint", label: "Got it with a hint" },
+  { value: "got", label: "Got it" },
 ];
 
 /** How well they answered the main question, a follow-up or a big O. */

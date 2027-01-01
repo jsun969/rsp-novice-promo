@@ -1,8 +1,11 @@
-import { SET_DIFFICULTY } from "../data/difficulty";
+import { MAX_DIFFICULTY, SET_DIFFICULTY } from "../data/difficulty";
 import { EXTRA_POOLS, PLAN } from "../data/pools";
 import { getQuestion, QUESTIONS } from "../data/questions";
 import type { PoolId } from "../data/types";
 import type { Slot } from "../state/types";
+
+const shuffle = <T>(list: T[]): T[] =>
+  list.map((item) => ({ item, key: Math.random() })).sort((a, b) => a.key - b.key).map(({ item }) => item);
 
 const randomFrom = <T>(list: T[]): T | undefined => list[Math.floor(Math.random() * list.length)];
 
@@ -45,6 +48,45 @@ function drawSlots(avoid: readonly string[]): Slot[] {
     slots.push({ pool, id, seen: [id] });
   }
   return slots;
+}
+
+/**
+ * Swaps questions to average SET_DIFFICULTY, or to get as close as the `open` slots allow.
+ * Uses the fewest swaps that will do, and among those the slots listed first in `open`.
+ * Undefined when no swap would bring it closer.
+ */
+export function balanceSlots(slots: readonly Slot[], open: readonly number[]): Slot[] | undefined {
+  const levels = slots.map((slot) => getQuestion(slot.id).difficulty);
+  const short = SET_DIFFICULTY * slots.length - levels.reduce((sum, level) => sum + level, 0);
+  const options = open.map((index) => {
+    const { pool, id, seen } = slots[index];
+    const others = QUESTIONS.filter((q) => q.pool === pool && q.id !== id && q.difficulty !== levels[index]);
+    const unseen = others.filter((q) => !seen.includes(q.id));
+    return shuffle(unseen.length ? unseen : others);
+  });
+
+  /** Makes exactly `swaps` swaps from `open[from]` on that raise the total difficulty by `rise`. */
+  const search = (drawn: readonly Slot[], from: number, swaps: number, rise: number): readonly Slot[] | undefined => {
+    if (!swaps) return rise === 0 ? drawn : undefined;
+    for (let n = from; n <= open.length - swaps; n++) {
+      const index = open[n];
+      const topics = new Set(drawn.filter((_, other) => other !== index).map((slot) => getQuestion(slot.id).topic));
+      for (const { id, topic, difficulty } of options[n]) {
+        const left = rise - (difficulty - levels[index]);
+        if (topics.has(topic) || Math.abs(left) > (swaps - 1) * (MAX_DIFFICULTY - 1)) continue;
+        const slot = { ...drawn[index], id, seen: [...drawn[index].seen, id] };
+        const found = search(drawn.with(index, slot), n + 1, swaps - 1, left);
+        if (found) return found;
+      }
+    }
+  };
+
+  for (let miss = 0; miss < Math.abs(short); miss++) {
+    for (let swaps = 1; swaps <= open.length; swaps++) {
+      const found = search(slots, 0, swaps, short - Math.sign(short) * miss);
+      if (found) return [...found];
+    }
+  }
 }
 
 /** Another question for the same slot. Nothing repeats until every option has been shown. */

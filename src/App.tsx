@@ -1,5 +1,6 @@
 import { Match, Switch } from "solid-js";
 import { Checklist } from "./components/Checklist";
+import { ConfirmDialog } from "./components/ConfirmDialog";
 import { Header } from "./components/Header";
 import { Interview } from "./components/Interview";
 import { UndoToast } from "./components/UndoToast";
@@ -20,6 +21,7 @@ export function App() {
         </Switch>
       </main>
       <UndoToast />
+      <ConfirmDialog />
     </>
   );
 }

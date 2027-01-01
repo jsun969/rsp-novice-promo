@@ -1,10 +1,12 @@
 .strip { display: flex; gap: 3px; margin-top: 14px; }
 .strip li { flex: 1 1 0; min-width: 0; }
 .strip button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: center;
+  place-items: center;
+  gap: 3px 6px;
   width: 100%;
   height: 54px;
   padding: 5px 2px;
@@ -15,13 +17,32 @@
   transition: background-color .2s, color .2s, transform .15s;
 }
 .strip button:active { transform: scale(.94); }
-/* The icon stands in for the label when cells are too narrow for text. */
-.strip svg { display: none; }
+/* Icon above the label, with the mark beside it once there is one. */
+.strip svg { grid-column: 1 / -1; grid-row: 1; width: 18px; height: 18px; }
+.strip button:has(b:not(:empty)) svg { grid-column: 1; }
 .strip button:hover { background: #bac6d1; }
-.strip .marked { background: var(--sheet); }
+.strip .answered { background: var(--sheet); }
+/* Share of the question's parts with a result. Takes the text colour, so it also shows on the current question. */
+.strip i {
+  position: absolute;
+  inset: auto 12px 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  overflow: hidden;
+}
+.strip i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: scaleX(var(--done));
+  transform-origin: left;
+  transition: transform .25s ease-out;
+}
 .strip button[aria-current] { background: var(--ink); color: var(--sheet); }
-.strip span { max-width: 100%; overflow: hidden; font-size: 12px; font-weight: 550; white-space: nowrap; }
-.strip b { font-size: 17px; font-weight: 750; font-variation-settings: var(--mono); }
+.strip span { grid-column: 1 / -1; grid-row: 2; max-width: 100%; overflow: hidden; font-size: 12px; font-weight: 550; white-space: nowrap; }
+.strip b { grid-column: 2; grid-row: 1; font-size: 17px; line-height: 18px; font-weight: 750; font-variation-settings: var(--mono); }
 .strip b { animation: pop .28s cubic-bezier(.3, 1.6, .6, 1); }
 .strip b:empty { display: none; }
 @keyframes pop { from { transform: scale(0); } }
@@ -29,7 +50,5 @@
 /* Half a screen, beside a video call. */
 @media (max-width: 860px) {
   .strip span { display: none; }
-  .strip svg { display: block; }
-  .strip button:has(b:not(:empty)) svg { display: none; }
   .strip button { height: 38px; }
 }

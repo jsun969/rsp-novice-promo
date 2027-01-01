@@ -20,15 +20,19 @@ export function UndoToast() {
                 {offer.message}
                 <small>{offer.detail}</small>
               </p>
-              <Button
-                onClick={() => {
-                  offer.undo();
-                  dismissUndo();
-                }}
-              >
-                <Undo />
-                Undo
-              </Button>
+              <Show when={offer.undo}>
+                {(undo) => (
+                  <Button
+                    onClick={() => {
+                      undo()();
+                      dismissUndo();
+                    }}
+                  >
+                    <Undo />
+                    Undo
+                  </Button>
+                )}
+              </Show>
               <div class={styles.countdown} style={{ "animation-duration": `${UNDO_MS}ms` }} />
             </div>
           )}

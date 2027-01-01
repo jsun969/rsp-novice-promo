@@ -3,7 +3,8 @@ import { createSignal } from "solid-js";
 interface UndoOffer {
   message: string;
   detail: string;
-  undo: () => void;
+  /** Left out when nothing happened, so there is nothing to undo. */
+  undo?: () => void;
 }
 
 export const UNDO_MS = 6000;
@@ -18,7 +19,7 @@ export function dismissUndo() {
   setUndoOffer(undefined);
 }
 
-export function offerUndo(message: string, detail: string, undo: () => void) {
+export function offerUndo(message: string, detail: string, undo?: () => void) {
   clearTimeout(timer);
   setUndoOffer({ message, detail, undo });
   timer = window.setTimeout(dismissUndo, UNDO_MS);
